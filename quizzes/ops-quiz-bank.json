@@ -1,0 +1,945 @@
+{
+  "metadata": {
+    "track": "ops",
+    "version": "1.0",
+    "created": "2024-12-01",
+    "updated": "2024-12-01",
+    "total_questions": 50,
+    "passing_score": 70,
+    "description": "PCI DSS quiz for IT Operations, System Administrators, and NOC/SOC staff"
+  },
+  "questions": [
+    {
+      "id": "OPS-001",
+      "track": "ops",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is the primary operational responsibility regarding PCI DSS?",
+      "options": [
+        "A. Writing the security policy",
+        "B. Maintaining continuous compliance through day-to-day operations",
+        "C. Negotiating with card brands",
+        "D. Selecting payment processors"
+      ],
+      "correct_answer": "B",
+      "explanation": "Operations teams are responsible for maintaining the security controls and processes that ensure continuous PCI DSS compliance between annual assessments.",
+      "pci_reference": "Continuous Compliance",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["operations", "responsibility", "continuous"]
+    },
+    {
+      "id": "OPS-002",
+      "track": "ops",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How long must PCI DSS audit logs be retained?",
+      "options": [
+        "A. 30 days",
+        "B. 90 days",
+        "C. 12 months with 3 months immediately available",
+        "D. 7 years"
+      ],
+      "correct_answer": "C",
+      "explanation": "Audit logs must be retained for at least 12 months, with the most recent 3 months immediately available for analysis.",
+      "pci_reference": "Requirement 10.5.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["logging", "retention", "evidence"]
+    },
+    {
+      "id": "OPS-003",
+      "track": "ops",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often must security logs be reviewed?",
+      "options": [
+        "A. Weekly",
+        "B. Monthly",
+        "C. Daily",
+        "D. Quarterly"
+      ],
+      "correct_answer": "C",
+      "explanation": "Security events and logs from CDE systems, critical systems, and security systems must be reviewed daily to identify anomalies or suspicious activity.",
+      "pci_reference": "Requirement 10.4.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["logging", "review", "daily"]
+    },
+    {
+      "id": "OPS-004",
+      "track": "ops",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What documentation is required when making a change to CDE systems?",
+      "options": [
+        "A. Just an email notification",
+        "B. Documented approval, impact analysis, testing results, and back-out procedures",
+        "C. Post-implementation summary only",
+        "D. No documentation required for minor changes"
+      ],
+      "correct_answer": "B",
+      "explanation": "Changes to CDE systems require documented impact analysis, approval from authorized parties, testing, and back-out procedures to reverse changes if needed.",
+      "pci_reference": "Requirement 6.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["change-management", "documentation", "approval"]
+    },
+    {
+      "id": "OPS-005",
+      "track": "ops",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "After a significant change to the CDE, what security activities are required?",
+      "options": [
+        "A. Annual review at next assessment",
+        "B. Vulnerability scan and potentially penetration test",
+        "C. Documentation update only",
+        "D. User notification"
+      ],
+      "correct_answer": "B",
+      "explanation": "Significant changes require vulnerability scanning and may require penetration testing to verify security controls remain effective after the change.",
+      "pci_reference": "Requirement 11.3, 11.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["change-management", "scanning", "testing"]
+    },
+    {
+      "id": "OPS-006",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often must internal vulnerability scans be performed?",
+      "options": [
+        "A. Monthly",
+        "B. Quarterly and after significant changes",
+        "C. Annually",
+        "D. Only when vulnerabilities are suspected"
+      ],
+      "correct_answer": "B",
+      "explanation": "Internal vulnerability scans must be performed at least quarterly and after any significant change to systems or the network.",
+      "pci_reference": "Requirement 11.3.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scanning", "vulnerability", "quarterly"]
+    },
+    {
+      "id": "OPS-007",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Who must perform external vulnerability scans?",
+      "options": [
+        "A. Internal IT team",
+        "B. Approved Scanning Vendor (ASV)",
+        "C. Any third-party security firm",
+        "D. The QSA during assessment"
+      ],
+      "correct_answer": "B",
+      "explanation": "External vulnerability scans must be performed by a PCI SSC Approved Scanning Vendor (ASV). The list of approved ASVs is available on the PCI SSC website.",
+      "pci_reference": "Requirement 11.3.2",
+      "source_url": "https://www.pcisecuritystandards.org/assessors_and_solutions/approved_scanning_vendors",
+      "tags": ["asv", "scanning", "external"]
+    },
+    {
+      "id": "OPS-008",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "Within what timeframe must critical security patches be applied?",
+      "options": [
+        "A. 7 days",
+        "B. 30 days",
+        "C. 90 days",
+        "D. At next scheduled maintenance window"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS v4.0 requires critical and high-risk security patches to be installed within one month (30 days) of release.",
+      "pci_reference": "Requirement 6.3.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["patching", "timeline", "critical"]
+    },
+    {
+      "id": "OPS-009",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What must be done when a vulnerability scan identifies high-risk vulnerabilities?",
+      "options": [
+        "A. Accept the risk and document",
+        "B. Remediate and rescan until passing",
+        "C. Wait for next quarterly scan",
+        "D. Notify the QSA only"
+      ],
+      "correct_answer": "B",
+      "explanation": "High-risk and critical vulnerabilities must be remediated, and rescans performed to verify successful remediation. Scans must achieve a passing result.",
+      "pci_reference": "Requirement 11.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["vulnerability", "remediation", "rescanning"]
+    },
+    {
+      "id": "OPS-010",
+      "track": "ops",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the first step when a security incident is suspected?",
+      "options": [
+        "A. Immediately shut down all systems",
+        "B. Follow the incident response plan",
+        "C. Contact the media",
+        "D. Wait to see if it's a real incident"
+      ],
+      "correct_answer": "B",
+      "explanation": "When an incident is suspected, personnel should follow the documented incident response plan, which includes containment, investigation, and notification procedures.",
+      "pci_reference": "Requirement 12.10",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident-response", "procedure", "plan"]
+    },
+    {
+      "id": "OPS-011",
+      "track": "ops",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What should NOT be done when preserving evidence during a suspected breach?",
+      "options": [
+        "A. Document all actions taken",
+        "B. Reboot compromised systems to clear malware",
+        "C. Take forensic images of affected systems",
+        "D. Isolate affected systems from the network"
+      ],
+      "correct_answer": "B",
+      "explanation": "Rebooting can destroy volatile evidence in memory. Systems should be isolated but not rebooted unless absolutely necessary. Forensic images should be taken before any changes.",
+      "pci_reference": "Breach Response Guide",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident-response", "evidence", "preservation"]
+    },
+    {
+      "id": "OPS-012",
+      "track": "ops",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "How often must the incident response plan be tested?",
+      "options": [
+        "A. Only after an incident occurs",
+        "B. At least annually",
+        "C. Every two years",
+        "D. No testing required"
+      ],
+      "correct_answer": "B",
+      "explanation": "The incident response plan must be tested at least annually to ensure personnel understand their roles and the plan remains effective.",
+      "pci_reference": "Requirement 12.10.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident-response", "testing", "annual"]
+    },
+    {
+      "id": "OPS-013",
+      "track": "ops",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What must be obtained from third-party service providers who access cardholder data?",
+      "options": [
+        "A. Just a signed contract",
+        "B. Evidence of their PCI DSS compliance (AOC)",
+        "C. Their employee list",
+        "D. Only verbal confirmation"
+      ],
+      "correct_answer": "B",
+      "explanation": "Organizations must obtain evidence of PCI DSS compliance from service providers, typically an Attestation of Compliance (AOC), and maintain this documentation.",
+      "pci_reference": "Requirement 12.8",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["service-provider", "aoc", "compliance"]
+    },
+    {
+      "id": "OPS-014",
+      "track": "ops",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "How often should service provider compliance status be monitored?",
+      "options": [
+        "A. Only at initial onboarding",
+        "B. At least annually",
+        "C. Every five years",
+        "D. Only when they report an incident"
+      ],
+      "correct_answer": "B",
+      "explanation": "Service provider compliance status must be monitored at least annually. This includes obtaining updated AOCs and monitoring for any compliance issues.",
+      "pci_reference": "Requirement 12.8.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["service-provider", "monitoring", "annual"]
+    },
+    {
+      "id": "OPS-015",
+      "track": "ops",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What type of evidence should be collected for PCI DSS assessment?",
+      "options": [
+        "A. Only screenshots",
+        "B. Policies, configurations, logs, interview notes, and observation records",
+        "C. Only written policies",
+        "D. Only system configurations"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS evidence includes policies/procedures, configuration evidence, technical outputs like logs and scan reports, process evidence, and physical observations.",
+      "pci_reference": "Assessment Process",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["evidence", "documentation", "assessment"]
+    },
+    {
+      "id": "OPS-016",
+      "track": "ops",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What should be done with sensitive data in evidence screenshots?",
+      "options": [
+        "A. Include all data for completeness",
+        "B. Mask or redact sensitive data like PANs while maintaining context",
+        "C. Don't take screenshots of sensitive systems",
+        "D. Encrypt the screenshots"
+      ],
+      "correct_answer": "B",
+      "explanation": "Evidence containing sensitive data should be sanitized - PANs and other sensitive information should be masked while retaining enough context to demonstrate the control.",
+      "pci_reference": "Evidence Collection",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["evidence", "masking", "sensitive-data"]
+    },
+    {
+      "id": "OPS-017",
+      "track": "ops",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is required before deploying a change to production CDE systems?",
+      "options": [
+        "A. Management email approval",
+        "B. Testing in a separate environment to verify the change works as expected",
+        "C. User survey",
+        "D. Marketing approval"
+      ],
+      "correct_answer": "B",
+      "explanation": "Changes must be tested in a non-production environment before deployment to production to verify functionality and that no unintended security impacts occur.",
+      "pci_reference": "Requirement 6.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["change-management", "testing", "pre-production"]
+    },
+    {
+      "id": "OPS-018",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is an internal vulnerability scan?",
+      "options": [
+        "A. A scan performed from the internet",
+        "B. A scan performed from inside the network against internal systems",
+        "C. A physical inspection of servers",
+        "D. A code review"
+      ],
+      "correct_answer": "B",
+      "explanation": "Internal vulnerability scans are performed from within the network, scanning internal systems and network devices to identify vulnerabilities not visible from outside.",
+      "pci_reference": "Requirement 11.3.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scanning", "internal", "vulnerability"]
+    },
+    {
+      "id": "OPS-019",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What defines a 'passing' ASV scan?",
+      "options": [
+        "A. No vulnerabilities found",
+        "B. No high or critical vulnerabilities, or documented compensating controls for exceptions",
+        "C. Less than 10 vulnerabilities total",
+        "D. ASV approval regardless of findings"
+      ],
+      "correct_answer": "B",
+      "explanation": "A passing ASV scan has no high-risk (CVSS 4.0+) vulnerabilities that could be exploited. Documented compensating controls or false positive validation may address certain findings.",
+      "pci_reference": "ASV Program Guide",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["asv", "passing-scan", "criteria"]
+    },
+    {
+      "id": "OPS-020",
+      "track": "ops",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Within what timeframe should a suspected breach be reported to the acquirer?",
+      "options": [
+        "A. Within one week",
+        "B. Within 24-48 hours",
+        "C. Within 30 days",
+        "D. Only after investigation is complete"
+      ],
+      "correct_answer": "B",
+      "explanation": "Most acquirer agreements require notification of a suspected breach within 24-48 hours. Prompt notification is critical for limiting damage.",
+      "pci_reference": "Breach Response",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["breach", "notification", "timeline"]
+    },
+    {
+      "id": "OPS-021",
+      "track": "ops",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is the CDE?",
+      "options": [
+        "A. Card Data Encryption",
+        "B. Cardholder Data Environment",
+        "C. Critical Data Elements",
+        "D. Compliance Documentation Evidence"
+      ],
+      "correct_answer": "B",
+      "explanation": "CDE stands for Cardholder Data Environment - all people, processes, and technology that store, process, or transmit cardholder data.",
+      "pci_reference": "PCI DSS Glossary",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["cde", "definition", "fundamentals"]
+    },
+    {
+      "id": "OPS-022",
+      "track": "ops",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What mechanisms should protect audit logs from modification?",
+      "options": [
+        "A. Standard file permissions only",
+        "B. Write-once media, centralized logging, or file integrity monitoring",
+        "C. Password-protected folders",
+        "D. Daily backups only"
+      ],
+      "correct_answer": "B",
+      "explanation": "Logs should be protected from modification using mechanisms like centralized log servers, write-once media, or file integrity monitoring to ensure log integrity.",
+      "pci_reference": "Requirement 10.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["logging", "integrity", "protection"]
+    },
+    {
+      "id": "OPS-023",
+      "track": "ops",
+      "module": 3,
+      "type": "true_false",
+      "difficulty": "medium",
+      "question": "Emergency changes can bypass the formal change management process entirely.",
+      "correct_answer": "False",
+      "explanation": "Emergency changes may follow an expedited process but still require documentation, testing where possible, and post-implementation review. They cannot entirely bypass change management.",
+      "pci_reference": "Requirement 6.5.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["change-management", "emergency", "process"]
+    },
+    {
+      "id": "OPS-024",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What should be verified after applying a security patch?",
+      "options": [
+        "A. Nothing - patches are pre-tested",
+        "B. System functionality and that the vulnerability is remediated",
+        "C. Only user acceptance",
+        "D. Only performance metrics"
+      ],
+      "correct_answer": "B",
+      "explanation": "After patching, verify that the system functions correctly and that the vulnerability has been successfully remediated through rescanning or other validation.",
+      "pci_reference": "Requirement 6.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["patching", "verification", "testing"]
+    },
+    {
+      "id": "OPS-025",
+      "track": "ops",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is a PFI and when might one be required?",
+      "options": [
+        "A. Payment Fraud Investigator - required for all fraud cases",
+        "B. PCI Forensic Investigator - may be required after a suspected data breach",
+        "C. Primary Financial Institution - required for all transactions",
+        "D. Policy Framework Implementation - required annually"
+      ],
+      "correct_answer": "B",
+      "explanation": "A PFI (PCI Forensic Investigator) is certified to investigate suspected cardholder data breaches. Card brands may require PFI engagement after a breach.",
+      "pci_reference": "PFI Program",
+      "source_url": "https://www.pcisecuritystandards.org/assessors_and_solutions/pci_forensic_investigators",
+      "tags": ["pfi", "breach", "investigation"]
+    },
+    {
+      "id": "OPS-026",
+      "track": "ops",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What must be included in service provider contracts?",
+      "options": [
+        "A. Only payment terms",
+        "B. Acknowledgment of responsibility for cardholder data security and specific security requirements",
+        "C. Only service level agreements",
+        "D. Only termination clauses"
+      ],
+      "correct_answer": "B",
+      "explanation": "Contracts with service providers must include acknowledgment of their responsibility for cardholder data security and specify which PCI DSS requirements they are responsible for.",
+      "pci_reference": "Requirement 12.8.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["service-provider", "contracts", "requirements"]
+    },
+    {
+      "id": "OPS-027",
+      "track": "ops",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is 'scope creep' in PCI DSS context?",
+      "options": [
+        "A. Gradual expansion of project requirements",
+        "B. Unintended expansion of the CDE through new connections or data flows",
+        "C. Increasing transaction volumes",
+        "D. Additional card brands being accepted"
+      ],
+      "correct_answer": "B",
+      "explanation": "Scope creep occurs when new systems, connections, or data flows inadvertently bring additional systems into PCI DSS scope without proper controls.",
+      "pci_reference": "Scoping Guidance",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scoping", "scope-creep", "risk"]
+    },
+    {
+      "id": "OPS-028",
+      "track": "ops",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What events must be captured in audit logs per PCI DSS?",
+      "options": [
+        "A. Only failed login attempts",
+        "B. Access to CHD, privileged actions, security events, and access to audit logs",
+        "C. Only system errors",
+        "D. Only external connections"
+      ],
+      "correct_answer": "B",
+      "explanation": "Logs must capture individual access to cardholder data, all actions by privileged users, access to audit trails, invalid access attempts, and other security-relevant events.",
+      "pci_reference": "Requirement 10.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["logging", "events", "audit"]
+    },
+    {
+      "id": "OPS-029",
+      "track": "ops",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What constitutes a 'significant change' requiring additional security testing?",
+      "options": [
+        "A. Any configuration change",
+        "B. Changes to network architecture, system components, or security controls that could impact CDE security",
+        "C. Only hardware replacement",
+        "D. Only software upgrades"
+      ],
+      "correct_answer": "B",
+      "explanation": "Significant changes include new hardware/software, configuration changes, network topology changes, or any modification that could affect CDE security.",
+      "pci_reference": "Requirement 11.3, 11.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["change-management", "significant-change", "testing"]
+    },
+    {
+      "id": "OPS-030",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How should vulnerability scan results be tracked?",
+      "options": [
+        "A. File them away for the QSA",
+        "B. Track remediation status, rescan dates, and maintain historical records",
+        "C. Delete after each quarter",
+        "D. Only track critical vulnerabilities"
+      ],
+      "correct_answer": "B",
+      "explanation": "Vulnerability findings should be tracked through remediation, rescans documented, and historical records maintained to show trending and continuous improvement.",
+      "pci_reference": "Requirement 11.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["vulnerability", "tracking", "remediation"]
+    },
+    {
+      "id": "OPS-031",
+      "track": "ops",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What personnel should be included in incident response procedures?",
+      "options": [
+        "A. Only IT security",
+        "B. IT, security, legal, communications, management, and other relevant stakeholders",
+        "C. Only the CISO",
+        "D. Only external consultants"
+      ],
+      "correct_answer": "B",
+      "explanation": "Incident response requires coordination across multiple teams including IT, security, legal, communications, management, and potentially external parties like forensic investigators.",
+      "pci_reference": "Requirement 12.10",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident-response", "personnel", "coordination"]
+    },
+    {
+      "id": "OPS-032",
+      "track": "ops",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is a shared responsibility matrix in the context of service providers?",
+      "options": [
+        "A. A document showing employee job responsibilities",
+        "B. Documentation of which PCI DSS requirements each party (customer/provider) is responsible for",
+        "C. A billing agreement",
+        "D. A disaster recovery plan"
+      ],
+      "correct_answer": "B",
+      "explanation": "A shared responsibility matrix documents which PCI DSS requirements are the responsibility of the customer, the service provider, or shared between them.",
+      "pci_reference": "Requirement 12.8",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["shared-responsibility", "service-provider", "documentation"]
+    },
+    {
+      "id": "OPS-033",
+      "track": "ops",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is required for time synchronization of CDE systems?",
+      "options": [
+        "A. Manual time setting monthly",
+        "B. Centralized time synchronization using NTP or similar technology",
+        "C. Each system maintains its own time",
+        "D. Time sync is optional"
+      ],
+      "correct_answer": "B",
+      "explanation": "Time synchronization technology (like NTP) must be used to keep all system clocks synchronized. This is essential for log correlation and forensic analysis.",
+      "pci_reference": "Requirement 10.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["ntp", "time-sync", "logging"]
+    },
+    {
+      "id": "OPS-034",
+      "track": "ops",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the difference between CHD and SAD?",
+      "options": [
+        "A. They are the same thing",
+        "B. CHD is cardholder data that can be stored; SAD is sensitive authentication data that cannot be stored after authorization",
+        "C. CHD is encrypted data; SAD is unencrypted",
+        "D. CHD is for merchants; SAD is for service providers"
+      ],
+      "correct_answer": "B",
+      "explanation": "CHD (PAN, cardholder name, expiration, service code) can be stored with protection. SAD (track data, CVV, PIN) must never be stored after authorization.",
+      "pci_reference": "Data Elements",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["chd", "sad", "data-types"]
+    },
+    {
+      "id": "OPS-035",
+      "track": "ops",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What must be included in change management documentation?",
+      "options": [
+        "A. Only the change description",
+        "B. Description, impact analysis, approval, testing results, and rollback procedures",
+        "C. Only post-implementation notes",
+        "D. Only who approved the change"
+      ],
+      "correct_answer": "B",
+      "explanation": "Change documentation should include description of change, impact analysis, documented approval, testing/verification results, and back-out/rollback procedures.",
+      "pci_reference": "Requirement 6.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["change-management", "documentation", "complete"]
+    },
+    {
+      "id": "OPS-036",
+      "track": "ops",
+      "module": 4,
+      "type": "true_false",
+      "difficulty": "medium",
+      "question": "Internal vulnerability scans can be performed by qualified internal staff.",
+      "correct_answer": "True",
+      "explanation": "Internal vulnerability scans can be performed by qualified internal staff or third parties. However, external scans must be performed by an ASV.",
+      "pci_reference": "Requirement 11.3.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scanning", "internal", "qualified"]
+    },
+    {
+      "id": "OPS-037",
+      "track": "ops",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What should the incident response plan address regarding regulatory notification?",
+      "options": [
+        "A. No regulatory considerations needed",
+        "B. Legal and regulatory requirements for breach notification in relevant jurisdictions",
+        "C. Only card brand notification",
+        "D. Only customer notification"
+      ],
+      "correct_answer": "B",
+      "explanation": "The incident response plan should address all applicable legal and regulatory notification requirements, which vary by jurisdiction and may include data protection laws.",
+      "pci_reference": "Requirement 12.10",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident-response", "regulatory", "notification"]
+    },
+    {
+      "id": "OPS-038",
+      "track": "ops",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What should be done if a service provider's compliance status lapses?",
+      "options": [
+        "A. Continue using them with documented risk acceptance",
+        "B. Escalate to management, evaluate risk, and potentially find alternative providers",
+        "C. Ignore until next annual review",
+        "D. Automatically terminate the relationship"
+      ],
+      "correct_answer": "B",
+      "explanation": "Lapsed compliance should be escalated to management for risk evaluation. Options include requiring remediation, implementing additional controls, or finding compliant alternatives.",
+      "pci_reference": "Requirement 12.8",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["service-provider", "compliance", "risk"]
+    },
+    {
+      "id": "OPS-039",
+      "track": "ops",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What format should evidence be collected in for PCI DSS assessment?",
+      "options": [
+        "A. Only printed documents",
+        "B. Dated, clear, and demonstrating the control is in place",
+        "C. Handwritten notes only",
+        "D. Only verbal confirmation"
+      ],
+      "correct_answer": "B",
+      "explanation": "Evidence should be dated, clearly show the system/location, and demonstrate that the required control is implemented and operating effectively.",
+      "pci_reference": "Evidence Collection",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["evidence", "format", "quality"]
+    },
+    {
+      "id": "OPS-040",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is wireless scanning/monitoring required to detect?",
+      "options": [
+        "A. Network speed issues",
+        "B. Authorized and unauthorized wireless access points",
+        "C. Only employee devices",
+        "D. Internet bandwidth usage"
+      ],
+      "correct_answer": "B",
+      "explanation": "Processes must identify both authorized and unauthorized (rogue) wireless access points to ensure no unauthorized wireless entry points exist into the CDE.",
+      "pci_reference": "Requirement 11.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["wireless", "scanning", "rogue-detection"]
+    },
+    {
+      "id": "OPS-041",
+      "track": "ops",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often should PCI DSS scope be confirmed?",
+      "options": [
+        "A. Only at initial assessment",
+        "B. At least annually and after significant changes",
+        "C. Every three years",
+        "D. Only when requested by the QSA"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS v4.0 requires documented scope confirmation at least annually and after any significant change to the in-scope environment.",
+      "pci_reference": "Requirement 12.5.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scoping", "annual", "confirmation"]
+    },
+    {
+      "id": "OPS-042",
+      "track": "ops",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is a back-out procedure in change management?",
+      "options": [
+        "A. A procedure for removing employees",
+        "B. A documented method to reverse a change if it causes problems",
+        "C. A backup procedure",
+        "D. An exit interview process"
+      ],
+      "correct_answer": "B",
+      "explanation": "Back-out procedures document how to reverse a change and restore the previous state if the change causes unexpected problems or security issues.",
+      "pci_reference": "Requirement 6.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["change-management", "back-out", "rollback"]
+    },
+    {
+      "id": "OPS-043",
+      "track": "ops",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the purpose of regular incident response drills?",
+      "options": [
+        "A. To comply with regulations only",
+        "B. To ensure personnel understand their roles and the plan works effectively",
+        "C. To find security vulnerabilities",
+        "D. To train new employees only"
+      ],
+      "correct_answer": "B",
+      "explanation": "Regular drills verify that personnel understand their roles, communication channels work, and the plan is effective. They also identify areas for improvement.",
+      "pci_reference": "Requirement 12.10.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident-response", "drills", "testing"]
+    },
+    {
+      "id": "OPS-044",
+      "track": "ops",
+      "module": 6,
+      "type": "true_false",
+      "difficulty": "hard",
+      "question": "If a cloud service provider is PCI DSS compliant, the customer has no PCI DSS responsibilities.",
+      "correct_answer": "False",
+      "explanation": "Even with compliant cloud providers, customers retain responsibility for certain requirements. The shared responsibility model must be documented and followed.",
+      "pci_reference": "Cloud Computing Guidelines",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["cloud", "shared-responsibility", "customer"]
+    },
+    {
+      "id": "OPS-045",
+      "track": "ops",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is File Integrity Monitoring (FIM) and why is it important?",
+      "options": [
+        "A. A backup verification tool",
+        "B. Software that detects unauthorized changes to critical files",
+        "C. A file compression utility",
+        "D. An antivirus component"
+      ],
+      "correct_answer": "B",
+      "explanation": "FIM detects changes to critical system files, configuration files, and content files. It alerts when unauthorized modifications occur, indicating potential compromise.",
+      "pci_reference": "Requirement 11.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["fim", "monitoring", "integrity"]
+    },
+    {
+      "id": "OPS-046",
+      "track": "ops",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What must be done with vulnerabilities that cannot be immediately remediated?",
+      "options": [
+        "A. Ignore them until resources are available",
+        "B. Document the risk, implement compensating controls, and create a remediation plan",
+        "C. Remove the system from scope",
+        "D. Report to the QSA only"
+      ],
+      "correct_answer": "B",
+      "explanation": "When immediate remediation isn't possible, document the risk, implement compensating controls to reduce exposure, and establish a remediation timeline.",
+      "pci_reference": "Vulnerability Management",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["vulnerability", "compensating-controls", "risk"]
+    },
+    {
+      "id": "OPS-047",
+      "track": "ops",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is an AOC?",
+      "options": [
+        "A. Annual Operations Checklist",
+        "B. Attestation of Compliance",
+        "C. Assessment of Controls",
+        "D. Audit of Configuration"
+      ],
+      "correct_answer": "B",
+      "explanation": "AOC stands for Attestation of Compliance - a document that summarizes an organization's PCI DSS compliance status and assessment scope.",
+      "pci_reference": "AOC Documentation",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["aoc", "documentation", "compliance"]
+    },
+    {
+      "id": "OPS-048",
+      "track": "ops",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "Who should approve changes to production CDE systems?",
+      "options": [
+        "A. Anyone in IT",
+        "B. Authorized personnel separate from the person implementing the change",
+        "C. The person making the change",
+        "D. External auditors"
+      ],
+      "correct_answer": "B",
+      "explanation": "Changes should be approved by authorized personnel who are separate from those implementing the change to maintain separation of duties.",
+      "pci_reference": "Requirement 6.5.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["change-management", "approval", "separation-of-duties"]
+    },
+    {
+      "id": "OPS-049",
+      "track": "ops",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What should be monitored 24/7 for security events?",
+      "options": [
+        "A. Only business hours monitoring is required",
+        "B. Intrusion detection/prevention systems and critical security controls",
+        "C. Only external connections",
+        "D. Only during high-volume periods"
+      ],
+      "correct_answer": "B",
+      "explanation": "Critical security controls like IDS/IPS should be monitored 24/7 to detect and respond to security events in real-time.",
+      "pci_reference": "Requirement 12.10",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["monitoring", "24x7", "security"]
+    },
+    {
+      "id": "OPS-050",
+      "track": "ops",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What inventory must be maintained for service providers?",
+      "options": [
+        "A. Just a list of company names",
+        "B. List of providers, services they provide, and which requirements they affect",
+        "C. Only providers with access to card data",
+        "D. Only payment processors"
+      ],
+      "correct_answer": "B",
+      "explanation": "Maintain a list of all service providers, the services each provides, and which PCI DSS requirements each provider affects or is responsible for.",
+      "pci_reference": "Requirement 12.8.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["service-provider", "inventory", "documentation"]
+    }
+  ]
+}

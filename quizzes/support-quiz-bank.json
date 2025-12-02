@@ -1,0 +1,939 @@
+{
+  "metadata": {
+    "track": "support",
+    "version": "1.0",
+    "created": "2024-12-01",
+    "updated": "2024-12-01",
+    "total_questions": 50,
+    "passing_score": 70,
+    "description": "PCI DSS awareness quiz for customer support, help desk, and general staff"
+  },
+  "questions": [
+    {
+      "id": "SUP-001",
+      "track": "support",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is PCI DSS?",
+      "options": [
+        "A. A type of credit card",
+        "B. A security standard for protecting payment card data",
+        "C. A payment processing system",
+        "D. A government regulation"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS (Payment Card Industry Data Security Standard) is a set of security standards designed to ensure all companies that accept, process, store or transmit credit card information maintain a secure environment.",
+      "pci_reference": "PCI DSS Overview",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["fundamentals", "definition"]
+    },
+    {
+      "id": "SUP-002",
+      "track": "support",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Why is PCI DSS important for our company?",
+      "options": [
+        "A. It's optional but recommended",
+        "B. It protects customer payment data and is required to accept card payments",
+        "C. It only applies to banks",
+        "D. It's just for IT departments"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS compliance is required for any organization that handles payment cards. It protects customers and the business from fraud and data breaches.",
+      "pci_reference": "PCI DSS Applicability",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["importance", "applicability"]
+    },
+    {
+      "id": "SUP-003",
+      "track": "support",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is 'cardholder data'?",
+      "options": [
+        "A. The plastic card itself",
+        "B. Information printed on or stored in a payment card, like the card number",
+        "C. The cardholder's email address only",
+        "D. The bank's information"
+      ],
+      "correct_answer": "B",
+      "explanation": "Cardholder data includes the Primary Account Number (PAN), cardholder name, expiration date, and service code. This data must be protected.",
+      "pci_reference": "Data Elements",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["chd", "definition", "fundamentals"]
+    },
+    {
+      "id": "SUP-004",
+      "track": "support",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is a PAN?",
+      "options": [
+        "A. Personal Account Name",
+        "B. Primary Account Number (the credit card number)",
+        "C. Payment Authorization Network",
+        "D. Protected Access Node"
+      ],
+      "correct_answer": "B",
+      "explanation": "PAN stands for Primary Account Number - the 14-19 digit number on the front of a payment card that identifies the account.",
+      "pci_reference": "Data Elements",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["pan", "definition", "fundamentals"]
+    },
+    {
+      "id": "SUP-005",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "If a customer wants to give you their full credit card number over the phone, what should you do?",
+      "options": [
+        "A. Write it down on paper for later entry",
+        "B. Follow your company's approved process for handling card data",
+        "C. Ask them to email it instead",
+        "D. Tell them to post it on social media"
+      ],
+      "correct_answer": "B",
+      "explanation": "Always follow your company's approved procedures for handling card data. Never write it on paper, send via unencrypted email, or use unapproved methods.",
+      "pci_reference": "Card Handling Procedures",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["handling", "procedure", "phone"]
+    },
+    {
+      "id": "SUP-006",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Can you store the CVV/CVC (the 3-digit security code on the back of a card)?",
+      "options": [
+        "A. Yes, if it's encrypted",
+        "B. No, it must never be stored after a transaction",
+        "C. Yes, for customer convenience",
+        "D. Only for VIP customers"
+      ],
+      "correct_answer": "B",
+      "explanation": "The CVV/CVC (security code) is considered Sensitive Authentication Data and must NEVER be stored after the transaction is authorized, even if encrypted.",
+      "pci_reference": "Requirement 3.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["cvv", "storage", "prohibited"]
+    },
+    {
+      "id": "SUP-007",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "A customer emails you their full credit card number asking you to process a payment. What should you do?",
+      "options": [
+        "A. Process the payment since the customer sent it",
+        "B. Delete the email immediately, notify your supervisor, and direct the customer to a secure payment method",
+        "C. Forward the email to billing",
+        "D. Reply asking for the CVV as well"
+      ],
+      "correct_answer": "B",
+      "explanation": "Email is not a secure method for transmitting card data. Delete the email, report the incident, and guide the customer to use an approved secure payment method.",
+      "pci_reference": "Requirement 4.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["email", "incident", "handling"]
+    },
+    {
+      "id": "SUP-008",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "If you need to read back a customer's card number to verify it, what should you do?",
+      "options": [
+        "A. Read the entire number aloud clearly",
+        "B. Only read back the last 4 digits or use your company's approved verification method",
+        "C. Ask them to spell it out in a code",
+        "D. Skip verification entirely"
+      ],
+      "correct_answer": "B",
+      "explanation": "Never read back the full card number aloud. Use approved verification methods like confirming only the last 4 digits to protect the data.",
+      "pci_reference": "Card Handling",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["verification", "handling", "phone"]
+    },
+    {
+      "id": "SUP-009",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What should you do if you find a document with credit card numbers in plain text?",
+      "options": [
+        "A. Keep it for your records",
+        "B. Report it to your supervisor or security team immediately",
+        "C. Shred it yourself",
+        "D. Ignore it"
+      ],
+      "correct_answer": "B",
+      "explanation": "Finding unprotected card data is a potential security incident. Report it immediately so it can be properly handled and secured.",
+      "pci_reference": "Incident Reporting",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident", "reporting", "data-exposure"]
+    },
+    {
+      "id": "SUP-010",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Someone calls claiming to be from IT and asks for your password to 'fix a security issue.' What should you do?",
+      "options": [
+        "A. Give them your password to help",
+        "B. Never share your password - report this to security as a potential phishing attempt",
+        "C. Give them a fake password",
+        "D. Ask them to call back later"
+      ],
+      "correct_answer": "B",
+      "explanation": "This is a common social engineering tactic. Legitimate IT staff will never ask for your password. Report all such attempts to security.",
+      "pci_reference": "Security Awareness",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["social-engineering", "phishing", "passwords"]
+    },
+    {
+      "id": "SUP-011",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is phishing?",
+      "options": [
+        "A. A type of fishing sport",
+        "B. Fraudulent attempts to obtain sensitive information by disguising as a trustworthy source",
+        "C. A type of firewall",
+        "D. A password technique"
+      ],
+      "correct_answer": "B",
+      "explanation": "Phishing is a type of social engineering where attackers send fraudulent messages designed to trick people into revealing sensitive information or clicking malicious links.",
+      "pci_reference": "Security Awareness",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["phishing", "definition", "threats"]
+    },
+    {
+      "id": "SUP-012",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "You receive an email from what looks like your CEO asking you to urgently process a payment and bypass normal procedures. What should you do?",
+      "options": [
+        "A. Process it immediately since it's from the CEO",
+        "B. Verify the request through a different channel (phone/in-person) before taking action",
+        "C. Reply asking for more details",
+        "D. Forward it to the entire team"
+      ],
+      "correct_answer": "B",
+      "explanation": "This is a common scam called CEO fraud or business email compromise. Always verify unusual requests through a separate, trusted channel before acting.",
+      "pci_reference": "Security Awareness",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["bec", "fraud", "verification"]
+    },
+    {
+      "id": "SUP-013",
+      "track": "support",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is a strong password according to PCI DSS v4.0?",
+      "options": [
+        "A. At least 6 characters",
+        "B. At least 12 characters with numbers and letters",
+        "C. Your name plus your birthday",
+        "D. The word 'password'"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS v4.0 requires passwords of at least 12 characters containing both numeric and alphabetic characters.",
+      "pci_reference": "Requirement 8.3.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["password", "requirements", "strength"]
+    },
+    {
+      "id": "SUP-014",
+      "track": "support",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Should you share your login credentials with a coworker who needs to help with your work?",
+      "options": [
+        "A. Yes, if you trust them",
+        "B. No, each person must use their own unique credentials",
+        "C. Only if your supervisor approves",
+        "D. Yes, for efficiency"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires unique user IDs for every person. Sharing credentials eliminates accountability and is not permitted.",
+      "pci_reference": "Requirement 8.2.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["credentials", "sharing", "unique-id"]
+    },
+    {
+      "id": "SUP-015",
+      "track": "support",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is multi-factor authentication (MFA)?",
+      "options": [
+        "A. Using the same password for multiple accounts",
+        "B. Using two or more different types of verification (like password plus a code from your phone)",
+        "C. A very long password",
+        "D. Logging in from multiple devices"
+      ],
+      "correct_answer": "B",
+      "explanation": "MFA uses two or more factors: something you know (password), something you have (phone/token), or something you are (fingerprint). This provides stronger security.",
+      "pci_reference": "Requirement 8.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["mfa", "authentication", "definition"]
+    },
+    {
+      "id": "SUP-016",
+      "track": "support",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "When should you lock your computer screen?",
+      "options": [
+        "A. Only when leaving for the day",
+        "B. Whenever you step away from your desk, even briefly",
+        "C. Never - it's inconvenient",
+        "D. Only in public areas"
+      ],
+      "correct_answer": "B",
+      "explanation": "Lock your screen whenever you step away to prevent unauthorized access. Use Windows+L on Windows or Ctrl+Command+Q on Mac.",
+      "pci_reference": "Physical Security",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["workstation", "locking", "security"]
+    },
+    {
+      "id": "SUP-017",
+      "track": "support",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What should you do if you suspect a security incident or data breach?",
+      "options": [
+        "A. Wait to see if it happens again",
+        "B. Report it immediately to your supervisor or security team",
+        "C. Try to fix it yourself",
+        "D. Post about it on social media"
+      ],
+      "correct_answer": "B",
+      "explanation": "Report suspected security incidents immediately. Quick reporting allows faster response and can limit damage from actual breaches.",
+      "pci_reference": "Requirement 12.10",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident", "reporting", "response"]
+    },
+    {
+      "id": "SUP-018",
+      "track": "support",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "A customer calls saying they received a fraud alert and their card may have been compromised at your company. What should you do?",
+      "options": [
+        "A. Tell them it's not your problem",
+        "B. Follow your company's incident reporting procedures and escalate to the appropriate team",
+        "C. Ask for their card number to check",
+        "D. Ignore it"
+      ],
+      "correct_answer": "B",
+      "explanation": "Take all reports of potential compromise seriously. Follow your company's procedures to escalate to the security or fraud team for investigation.",
+      "pci_reference": "Incident Response",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident", "customer", "escalation"]
+    },
+    {
+      "id": "SUP-019",
+      "track": "support",
+      "module": 1,
+      "type": "true_false",
+      "difficulty": "easy",
+      "question": "PCI DSS only applies to IT staff.",
+      "correct_answer": "False",
+      "explanation": "PCI DSS compliance is everyone's responsibility. Anyone who handles, sees, or could access cardholder data plays a role in protecting it.",
+      "pci_reference": "Security Awareness",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["responsibility", "everyone", "awareness"]
+    },
+    {
+      "id": "SUP-020",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "If a customer's payment fails and they ask you to try entering their card number manually, what should you do?",
+      "options": [
+        "A. Take the card number and enter it in any available system",
+        "B. Use only approved systems and follow your company's procedures for manual card entry",
+        "C. Write it down and enter it later",
+        "D. Ask a coworker to handle it"
+      ],
+      "correct_answer": "B",
+      "explanation": "Manual card entry should only be done using approved systems and following documented procedures to ensure the data is handled securely.",
+      "pci_reference": "Card Handling",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["manual-entry", "procedures", "handling"]
+    },
+    {
+      "id": "SUP-021",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Can you take a photo of a customer's credit card?",
+      "options": [
+        "A. Yes, for convenience",
+        "B. No, never photograph payment cards",
+        "C. Only with customer permission",
+        "D. Only the front side"
+      ],
+      "correct_answer": "B",
+      "explanation": "Never photograph payment cards. Photos create uncontrolled copies of card data that are difficult to secure and delete properly.",
+      "pci_reference": "Card Handling",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["photos", "prohibited", "handling"]
+    },
+    {
+      "id": "SUP-022",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is 'tailgating' in security terms?",
+      "options": [
+        "A. Following someone too closely while driving",
+        "B. Following an authorized person through a secure door without using your own badge",
+        "C. Sending too many emails",
+        "D. Working overtime"
+      ],
+      "correct_answer": "B",
+      "explanation": "Tailgating is when an unauthorized person follows an authorized person through a secured entrance. Always ensure doors close behind you and challenge unfamiliar people.",
+      "pci_reference": "Physical Security",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["physical-security", "tailgating", "access"]
+    },
+    {
+      "id": "SUP-023",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "You find a USB drive in the parking lot. What should you do?",
+      "options": [
+        "A. Plug it into your work computer to see what's on it",
+        "B. Turn it in to security or IT - never plug unknown devices into work computers",
+        "C. Keep it for personal use",
+        "D. Throw it away"
+      ],
+      "correct_answer": "B",
+      "explanation": "Unknown USB drives can contain malware. Never plug them into work computers. Turn them in to IT or security for safe handling.",
+      "pci_reference": "Security Awareness",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["usb", "malware", "physical"]
+    },
+    {
+      "id": "SUP-024",
+      "track": "support",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Why should you not use the same password for work and personal accounts?",
+      "options": [
+        "A. It's against company policy",
+        "B. If one account is compromised, attackers could access both",
+        "C. It's harder to remember",
+        "D. It's more convenient"
+      ],
+      "correct_answer": "B",
+      "explanation": "If you reuse passwords and one site is breached, attackers can try those credentials on other sites. Use unique passwords for each account.",
+      "pci_reference": "Password Security",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["password", "reuse", "security"]
+    },
+    {
+      "id": "SUP-025",
+      "track": "support",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is the best way to dispose of documents containing credit card numbers?",
+      "options": [
+        "A. Put them in the regular trash",
+        "B. Shred them using a cross-cut shredder or approved destruction method",
+        "C. Recycle them",
+        "D. Keep them in a drawer"
+      ],
+      "correct_answer": "B",
+      "explanation": "Documents with card numbers must be securely destroyed to prevent dumpster diving. Use cross-cut shredders or approved destruction services.",
+      "pci_reference": "Requirement 9.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["disposal", "shredding", "physical"]
+    },
+    {
+      "id": "SUP-026",
+      "track": "support",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What could happen if our company has a data breach and is found to be PCI DSS non-compliant?",
+      "options": [
+        "A. Nothing significant",
+        "B. Financial penalties, loss of ability to accept cards, damage to reputation",
+        "C. Only a small fine",
+        "D. Free security assessment"
+      ],
+      "correct_answer": "B",
+      "explanation": "Non-compliance during a breach can result in significant fines, liability for fraud losses, potential loss of card acceptance privileges, and serious reputational damage.",
+      "pci_reference": "Non-Compliance Consequences",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["consequences", "breach", "penalties"]
+    },
+    {
+      "id": "SUP-027",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "When displaying a card number on screen, what should you see?",
+      "options": [
+        "A. The full card number",
+        "B. Only the last 4 digits or a masked number (like ****1234)",
+        "C. The first 8 digits",
+        "D. Nothing - card numbers should never be displayed"
+      ],
+      "correct_answer": "B",
+      "explanation": "Card numbers should be masked when displayed, typically showing only the last 4 digits. This protects the data while still allowing verification.",
+      "pci_reference": "Requirement 3.4.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["masking", "display", "pan"]
+    },
+    {
+      "id": "SUP-028",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "An email asks you to click a link to verify your company login. The sender address looks slightly different from normal. What should you do?",
+      "options": [
+        "A. Click the link - it's probably fine",
+        "B. Don't click - report it as a potential phishing attempt",
+        "C. Forward it to coworkers to check",
+        "D. Reply asking if it's legitimate"
+      ],
+      "correct_answer": "B",
+      "explanation": "Slight variations in sender addresses are a red flag for phishing. Don't click links in suspicious emails - report them to IT/security.",
+      "pci_reference": "Security Awareness",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["phishing", "email", "reporting"]
+    },
+    {
+      "id": "SUP-029",
+      "track": "support",
+      "module": 4,
+      "type": "true_false",
+      "difficulty": "easy",
+      "question": "Writing down your password on a sticky note and putting it on your monitor is acceptable if your office is in a secure area.",
+      "correct_answer": "False",
+      "explanation": "Never write passwords on sticky notes or store them in visible locations. Even in 'secure' areas, unauthorized people may gain access.",
+      "pci_reference": "Password Security",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["password", "storage", "physical"]
+    },
+    {
+      "id": "SUP-030",
+      "track": "support",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What should you do if you accidentally send cardholder data to the wrong recipient?",
+      "options": [
+        "A. Hope they don't notice",
+        "B. Report it immediately as a potential data incident",
+        "C. Send a follow-up asking them to delete it",
+        "D. Nothing - mistakes happen"
+      ],
+      "correct_answer": "B",
+      "explanation": "Accidental disclosure of cardholder data is a security incident. Report it immediately so appropriate containment and response actions can be taken.",
+      "pci_reference": "Incident Response",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident", "disclosure", "reporting"]
+    },
+    {
+      "id": "SUP-031",
+      "track": "support",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Which of the following is considered cardholder data that must be protected?",
+      "options": [
+        "A. Customer's email address",
+        "B. Credit card number (PAN)",
+        "C. Customer's phone number",
+        "D. Order number"
+      ],
+      "correct_answer": "B",
+      "explanation": "The credit card number (PAN) is cardholder data that must be protected under PCI DSS. Email, phone, and order numbers are not cardholder data.",
+      "pci_reference": "Data Elements",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["chd", "pan", "identification"]
+    },
+    {
+      "id": "SUP-032",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "A customer asks you to store their card number on file for future purchases. What should you tell them?",
+      "options": [
+        "A. Sure, give me all the details",
+        "B. Explain your company's policy on card storage and use approved secure methods",
+        "C. Write it down for them",
+        "D. Decline and offer no alternatives"
+      ],
+      "correct_answer": "B",
+      "explanation": "Follow your company's approved procedures for recurring billing or stored credentials. Card data must only be stored using approved, secure systems.",
+      "pci_reference": "Card Storage",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["storage", "recurring", "policy"]
+    },
+    {
+      "id": "SUP-033",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What should you do if you see someone you don't recognize in a secure area without a badge?",
+      "options": [
+        "A. Ignore them - they're probably supposed to be there",
+        "B. Politely ask if you can help them and verify they're authorized to be there",
+        "C. Confront them aggressively",
+        "D. Wait for security to notice"
+      ],
+      "correct_answer": "B",
+      "explanation": "Challenge unfamiliar people politely. If they're authorized, they'll appreciate the security. If not, you've prevented a potential breach.",
+      "pci_reference": "Physical Security",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["physical-security", "challenge", "visitors"]
+    },
+    {
+      "id": "SUP-034",
+      "track": "support",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often should you change your password?",
+      "options": [
+        "A. Never - if it's strong, it's fine forever",
+        "B. According to your company's password policy (typically 90 days or as required)",
+        "C. Only if you think someone knows it",
+        "D. Every day"
+      ],
+      "correct_answer": "B",
+      "explanation": "Follow your company's password policy. While forced rotation is becoming less common, change passwords immediately if you suspect compromise.",
+      "pci_reference": "Password Policy",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["password", "change", "policy"]
+    },
+    {
+      "id": "SUP-035",
+      "track": "support",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Who is responsible for PCI DSS compliance at our company?",
+      "options": [
+        "A. Only the IT department",
+        "B. Only management",
+        "C. Everyone who handles or could access payment card data",
+        "D. Only the security team"
+      ],
+      "correct_answer": "C",
+      "explanation": "While leadership owns compliance, everyone plays a role. Your daily actions in handling data, reporting incidents, and following procedures contribute to compliance.",
+      "pci_reference": "Shared Responsibility",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["responsibility", "everyone", "compliance"]
+    },
+    {
+      "id": "SUP-036",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "If you're processing a refund and need the customer's card number, but the original card was lost, what should you do?",
+      "options": [
+        "A. Process the refund to any card they provide",
+        "B. Follow your company's procedures for refunds when original card is unavailable",
+        "C. Ask them to email their new card number",
+        "D. Refuse to process the refund"
+      ],
+      "correct_answer": "B",
+      "explanation": "Each company has specific procedures for handling refunds when the original payment card is unavailable. Follow your documented procedures to ensure security and compliance.",
+      "pci_reference": "Refund Procedures",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["refunds", "procedures", "handling"]
+    },
+    {
+      "id": "SUP-037",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is 'pretexting'?",
+      "options": [
+        "A. Sending a text message",
+        "B. Creating a fake scenario or identity to trick someone into revealing information",
+        "C. A type of encryption",
+        "D. A backup procedure"
+      ],
+      "correct_answer": "B",
+      "explanation": "Pretexting is a social engineering technique where attackers create a fabricated scenario to gain your trust and extract information.",
+      "pci_reference": "Security Awareness",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["social-engineering", "pretexting", "threats"]
+    },
+    {
+      "id": "SUP-038",
+      "track": "support",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What should you do if you receive an MFA code you didn't request?",
+      "options": [
+        "A. Ignore it",
+        "B. It means someone may be trying to access your account - change your password and report it",
+        "C. Share the code with whoever asked for it",
+        "D. Use the code to log in"
+      ],
+      "correct_answer": "B",
+      "explanation": "Unexpected MFA codes mean someone may have your password and is trying to log in. Change your password immediately and report the incident.",
+      "pci_reference": "Authentication Security",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["mfa", "incident", "compromise"]
+    },
+    {
+      "id": "SUP-039",
+      "track": "support",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often must you complete security awareness training?",
+      "options": [
+        "A. Only when hired",
+        "B. At least annually",
+        "C. Every 5 years",
+        "D. Never - it's optional"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires security awareness training at hire and at least annually. This ensures staff stay current on threats and security practices.",
+      "pci_reference": "Requirement 12.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["training", "annual", "requirement"]
+    },
+    {
+      "id": "SUP-040",
+      "track": "support",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the difference between cardholder data and sensitive authentication data?",
+      "options": [
+        "A. They are the same thing",
+        "B. Cardholder data can be stored with protection; sensitive authentication data cannot be stored after authorization",
+        "C. Sensitive authentication data is less important",
+        "D. Only banks need to know the difference"
+      ],
+      "correct_answer": "B",
+      "explanation": "Cardholder data (PAN, name, expiration) can be stored if protected. Sensitive authentication data (CVV, PIN, track data) must never be stored after authorization.",
+      "pci_reference": "Data Elements",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["chd", "sad", "difference"]
+    },
+    {
+      "id": "SUP-041",
+      "track": "support",
+      "module": 2,
+      "type": "true_false",
+      "difficulty": "medium",
+      "question": "It's okay to leave printouts with credit card numbers on your desk if you're planning to shred them later today.",
+      "correct_answer": "False",
+      "explanation": "Documents with card data should never be left unattended. Secure or destroy them immediately to prevent unauthorized access.",
+      "pci_reference": "Physical Security",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["physical", "documents", "security"]
+    },
+    {
+      "id": "SUP-042",
+      "track": "support",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What should you look for to identify a phishing email?",
+      "options": [
+        "A. Perfect spelling and grammar only",
+        "B. Suspicious sender, urgency, generic greetings, unexpected requests, suspicious links",
+        "C. Emails from unknown people only",
+        "D. Emails with attachments only"
+      ],
+      "correct_answer": "B",
+      "explanation": "Phishing red flags include: sender address doesn't match who they claim to be, urgency/pressure, generic greetings, requests for sensitive info, and suspicious links or attachments.",
+      "pci_reference": "Security Awareness",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["phishing", "identification", "red-flags"]
+    },
+    {
+      "id": "SUP-043",
+      "track": "support",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Can you install personal software on your work computer?",
+      "options": [
+        "A. Yes, if you need it for work",
+        "B. Only approved software as permitted by company policy",
+        "C. Yes, anything you want",
+        "D. Only games"
+      ],
+      "correct_answer": "B",
+      "explanation": "Only install approved software. Unauthorized software could contain malware or create security vulnerabilities.",
+      "pci_reference": "Workstation Security",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["software", "policy", "workstation"]
+    },
+    {
+      "id": "SUP-044",
+      "track": "support",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "You notice a coworker regularly copying customer card numbers into a personal spreadsheet. What should you do?",
+      "options": [
+        "A. Mind your own business",
+        "B. Report it to your supervisor or security team",
+        "C. Ask them to share the spreadsheet",
+        "D. Help them organize it"
+      ],
+      "correct_answer": "B",
+      "explanation": "This is a serious policy violation that could lead to data theft. Report it immediately to your supervisor or security team.",
+      "pci_reference": "Incident Reporting",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["reporting", "insider-threat", "policy-violation"]
+    },
+    {
+      "id": "SUP-045",
+      "track": "support",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What does 'need to know' mean in security?",
+      "options": [
+        "A. Gossip about coworkers",
+        "B. Only access information required for your job duties",
+        "C. Know everything about customers",
+        "D. Share information freely"
+      ],
+      "correct_answer": "B",
+      "explanation": "Need to know means you should only access and have permissions to information necessary for your specific job function.",
+      "pci_reference": "Access Control",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["access-control", "need-to-know", "principle"]
+    },
+    {
+      "id": "SUP-046",
+      "track": "support",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "When speaking to a customer on the phone about their payment, you should:",
+      "options": [
+        "A. Speak loudly so the customer can hear you clearly",
+        "B. Speak at a normal volume and be aware of who might overhear",
+        "C. Put them on speakerphone for convenience",
+        "D. Move to a public area"
+      ],
+      "correct_answer": "B",
+      "explanation": "Be aware of your surroundings when discussing payment information. Avoid speakerphone and be mindful of who might overhear sensitive details.",
+      "pci_reference": "Physical Security",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["phone", "privacy", "awareness"]
+    },
+    {
+      "id": "SUP-047",
+      "track": "support",
+      "module": 3,
+      "type": "true_false",
+      "difficulty": "easy",
+      "question": "If an email looks like it's from a company you do business with, it's always safe to click links in it.",
+      "correct_answer": "False",
+      "explanation": "Attackers often spoof or impersonate legitimate companies. Always verify suspicious emails independently before clicking links or providing information.",
+      "pci_reference": "Security Awareness",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["phishing", "spoofing", "verification"]
+    },
+    {
+      "id": "SUP-048",
+      "track": "support",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is the main purpose of session timeout policies (auto-logout after inactivity)?",
+      "options": [
+        "A. To save electricity",
+        "B. To prevent unauthorized access if you step away and forget to lock your screen",
+        "C. To make employees work faster",
+        "D. To log system performance"
+      ],
+      "correct_answer": "B",
+      "explanation": "Session timeouts automatically log you out after inactivity, reducing the risk of unauthorized access if you forget to lock your screen.",
+      "pci_reference": "Requirement 8.2.8",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["session", "timeout", "security"]
+    },
+    {
+      "id": "SUP-049",
+      "track": "support",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "If you're unsure whether something is a security incident, what should you do?",
+      "options": [
+        "A. Wait and see what happens",
+        "B. When in doubt, report it - let security professionals determine if it's an incident",
+        "C. Google it",
+        "D. Ask your customers"
+      ],
+      "correct_answer": "B",
+      "explanation": "It's always better to report something that turns out to be nothing than to not report an actual incident. Security teams prefer to investigate and clear false alarms.",
+      "pci_reference": "Incident Reporting",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["reporting", "incident", "uncertainty"]
+    },
+    {
+      "id": "SUP-050",
+      "track": "support",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Which of the following best describes your role in PCI DSS compliance?",
+      "options": [
+        "A. I have no role - it's all handled by IT",
+        "B. I protect cardholder data through my daily actions, follow security procedures, and report concerns",
+        "C. I only need to care during audits",
+        "D. I just need to know the rules exist"
+      ],
+      "correct_answer": "B",
+      "explanation": "Every employee who could handle or access cardholder data plays an active role in compliance through daily practices, following procedures, and vigilant reporting.",
+      "pci_reference": "Shared Responsibility",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["role", "responsibility", "daily"]
+    }
+  ]
+}

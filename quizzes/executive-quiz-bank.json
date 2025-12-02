@@ -1,0 +1,1034 @@
+{
+  "metadata": {
+    "track": "executive",
+    "version": "1.0",
+    "created": "2024-12-01",
+    "updated": "2024-12-01",
+    "total_questions": 55,
+    "passing_score": 70,
+    "description": "PCI DSS awareness quiz for executives, board members, and senior leadership"
+  },
+  "questions": [
+    {
+      "id": "EXEC-001",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What does PCI DSS stand for?",
+      "options": [
+        "A. Payment Card Industry Data Security Standard",
+        "B. Private Credit Institution Data Safety Standard",
+        "C. Payment Card International Data Security System",
+        "D. Protected Card Information Data Security Standard"
+      ],
+      "correct_answer": "A",
+      "explanation": "PCI DSS stands for Payment Card Industry Data Security Standard. It was created by the major card brands to protect cardholder data.",
+      "pci_reference": "PCI DSS Overview",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["fundamentals", "definition"]
+    },
+    {
+      "id": "EXEC-002",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Which organization maintains and publishes the PCI DSS standard?",
+      "options": [
+        "A. Federal Reserve",
+        "B. PCI Security Standards Council",
+        "C. Visa and Mastercard jointly",
+        "D. Department of Homeland Security"
+      ],
+      "correct_answer": "B",
+      "explanation": "The PCI Security Standards Council (PCI SSC) maintains PCI DSS. It was founded by American Express, Discover, JCB, Mastercard, and Visa.",
+      "pci_reference": "PCI SSC Overview",
+      "source_url": "https://www.pcisecuritystandards.org/about_us/",
+      "tags": ["governance", "fundamentals"]
+    },
+    {
+      "id": "EXEC-003",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "PCI DSS applies to organizations that:",
+      "options": [
+        "A. Only process credit card transactions online",
+        "B. Store, process, or transmit cardholder data",
+        "C. Only those processing over $1 million annually",
+        "D. Only banks and financial institutions"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS applies to any organization that stores, processes, or transmits cardholder data, regardless of size or transaction volume.",
+      "pci_reference": "PCI DSS Applicability",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scope", "applicability"]
+    },
+    {
+      "id": "EXEC-004",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How many principal requirements are in PCI DSS?",
+      "options": [
+        "A. 6",
+        "B. 10",
+        "C. 12",
+        "D. 15"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS contains 12 principal requirements organized under 6 control objectives, covering areas from network security to information security policies.",
+      "pci_reference": "PCI DSS Structure",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["structure", "requirements"]
+    },
+    {
+      "id": "EXEC-005",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the 'Cardholder Data Environment' (CDE)?",
+      "options": [
+        "A. The physical data center where servers are located",
+        "B. All people, processes, and technology that store, process, or transmit cardholder data",
+        "C. The software application that processes payments",
+        "D. The network connection to the payment processor"
+      ],
+      "correct_answer": "B",
+      "explanation": "The CDE encompasses all people, processes, and technology that store, process, or transmit cardholder data or sensitive authentication data.",
+      "pci_reference": "PCI DSS Scoping",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scope", "cde", "fundamentals"]
+    },
+    {
+      "id": "EXEC-006",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Who is ultimately responsible for ensuring an organization maintains PCI DSS compliance?",
+      "options": [
+        "A. The IT department",
+        "B. The QSA performing the assessment",
+        "C. The organization's executive leadership/board",
+        "D. The payment processor"
+      ],
+      "correct_answer": "C",
+      "explanation": "While many parties are involved, ultimate responsibility for compliance rests with the organization's leadership. This is a governance and fiduciary responsibility.",
+      "pci_reference": "Requirement 12",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["governance", "responsibility", "leadership"]
+    },
+    {
+      "id": "EXEC-007",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is a QSA?",
+      "options": [
+        "A. Quality Security Assessment",
+        "B. Qualified Security Assessor",
+        "C. Quarterly Security Audit",
+        "D. Quick Security Analysis"
+      ],
+      "correct_answer": "B",
+      "explanation": "A QSA (Qualified Security Assessor) is an individual certified by the PCI SSC to assess organizations against PCI DSS requirements.",
+      "pci_reference": "PCI SSC Assessor Programs",
+      "source_url": "https://www.pcisecuritystandards.org/assessors_and_solutions/qualified_security_assessors",
+      "tags": ["assessment", "qsa", "validation"]
+    },
+    {
+      "id": "EXEC-008",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often must PCI DSS compliance be validated?",
+      "options": [
+        "A. Monthly",
+        "B. Quarterly",
+        "C. Annually",
+        "D. Every two years"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS compliance validation is required annually. However, compliance itself must be maintained continuously, with certain activities (like vulnerability scans) required quarterly.",
+      "pci_reference": "PCI DSS Validation",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["validation", "timeline", "assessment"]
+    },
+    {
+      "id": "EXEC-009",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What determines a merchant's 'level' for PCI DSS validation purposes?",
+      "options": [
+        "A. Annual revenue",
+        "B. Number of employees",
+        "C. Annual number of card transactions",
+        "D. Geographic locations"
+      ],
+      "correct_answer": "C",
+      "explanation": "Merchant levels are determined by annual transaction volume. For Visa, Level 1 is over 6 million transactions, with levels 2-4 for lower volumes.",
+      "pci_reference": "Merchant Levels",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["merchant-level", "validation", "scope"]
+    },
+    {
+      "id": "EXEC-010",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the difference between a ROC and an SAQ?",
+      "options": [
+        "A. ROC is for merchants, SAQ is for service providers",
+        "B. ROC is a detailed assessment by a QSA, SAQ is a self-assessment questionnaire",
+        "C. ROC is quarterly, SAQ is annual",
+        "D. There is no difference - they are interchangeable"
+      ],
+      "correct_answer": "B",
+      "explanation": "A Report on Compliance (ROC) is a detailed assessment performed by a QSA, typically for Level 1 merchants. A Self-Assessment Questionnaire (SAQ) is for self-validation by eligible smaller merchants.",
+      "pci_reference": "PCI DSS Reporting",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["roc", "saq", "validation", "assessment"]
+    },
+    {
+      "id": "EXEC-011",
+      "track": "executive",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Who typically imposes fines for PCI DSS non-compliance?",
+      "options": [
+        "A. The government directly",
+        "B. The PCI Security Standards Council",
+        "C. Card brands through acquiring banks",
+        "D. Consumer protection agencies"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS is not a law but a contractual standard. Card brands (Visa, Mastercard, etc.) impose fines on acquiring banks, who pass them to non-compliant merchants per their agreements.",
+      "pci_reference": "PCI DSS Enforcement",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["fines", "enforcement", "consequences"]
+    },
+    {
+      "id": "EXEC-012",
+      "track": "executive",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "If a data breach occurs while an organization is PCI DSS non-compliant, what typically happens?",
+      "options": [
+        "A. Nothing additional beyond standard breach response",
+        "B. Fines may be significantly higher and forensic investigation is often required",
+        "C. The organization is automatically exempt from penalties",
+        "D. Only the payment processor is held responsible"
+      ],
+      "correct_answer": "B",
+      "explanation": "Non-compliant organizations typically face higher penalties, mandatory PFI (forensic investigator) engagement, enhanced audit requirements, and potential liability for fraud losses and card reissuance costs.",
+      "pci_reference": "Breach Response",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["breach", "consequences", "non-compliance"]
+    },
+    {
+      "id": "EXEC-013",
+      "track": "executive",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is a PFI?",
+      "options": [
+        "A. Payment Fraud Investigator",
+        "B. PCI Forensic Investigator",
+        "C. Primary Financial Institution",
+        "D. Protected File Infrastructure"
+      ],
+      "correct_answer": "B",
+      "explanation": "A PFI (PCI Forensic Investigator) is certified by the PCI SSC to investigate suspected cardholder data breaches. Card brands often require PFI engagement after a breach.",
+      "pci_reference": "PFI Program",
+      "source_url": "https://www.pcisecuritystandards.org/assessors_and_solutions/pci_forensic_investigators",
+      "tags": ["breach", "pfi", "investigation"]
+    },
+    {
+      "id": "EXEC-014",
+      "track": "executive",
+      "module": 3,
+      "type": "true_false",
+      "difficulty": "medium",
+      "question": "If an organization is found to be PCI DSS compliant at the time of a breach, card brands may reduce or eliminate fines.",
+      "correct_answer": "True",
+      "explanation": "Card brands may reduce or eliminate fines for organizations that can demonstrate they were PCI DSS compliant when a breach occurred. This provides incentive for maintaining validated compliance.",
+      "pci_reference": "Breach Response",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["breach", "consequences", "compliance"]
+    },
+    {
+      "id": "EXEC-015",
+      "track": "executive",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is the MATCH list (also known as TMF)?",
+      "options": [
+        "A. A list of approved payment processors",
+        "B. A database of terminated merchants who may not be allowed new merchant accounts",
+        "C. A matching system for fraud detection",
+        "D. A list of certified security products"
+      ],
+      "correct_answer": "B",
+      "explanation": "MATCH (Member Alert to Control High-risk Merchants) or TMF (Terminated Merchant File) is a database of merchants whose accounts were terminated. Being on this list makes it very difficult to obtain new merchant accounts.",
+      "pci_reference": "Merchant Termination",
+      "source_url": "https://www.mastercard.us/",
+      "tags": ["consequences", "termination", "match"]
+    },
+    {
+      "id": "EXEC-016",
+      "track": "executive",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "From a cost perspective, which is generally more expensive?",
+      "options": [
+        "A. Investing in PCI DSS compliance",
+        "B. Dealing with a data breach while non-compliant",
+        "C. They are approximately equal",
+        "D. Compliance is always more expensive"
+      ],
+      "correct_answer": "B",
+      "explanation": "Data breaches typically cost significantly more than compliance investments, including forensic investigations, fines, legal fees, remediation, customer notification, and reputational damage.",
+      "pci_reference": "Cost of Compliance vs. Non-compliance",
+      "source_url": "https://www.verizon.com/business/resources/reports/payment-security-report/",
+      "tags": ["cost", "roi", "business-case"]
+    },
+    {
+      "id": "EXEC-017",
+      "track": "executive",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Which of the following is a benefit of achieving PCI DSS compliance beyond avoiding penalties?",
+      "options": [
+        "A. Guaranteed immunity from all cyber attacks",
+        "B. Reduced cyber insurance premiums and improved security posture",
+        "C. Exemption from all other security regulations",
+        "D. Automatic SOC 2 certification"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS compliance can lead to reduced cyber insurance premiums, improved overall security posture, customer trust, and competitive advantage. However, it doesn't guarantee attack immunity or provide other certifications.",
+      "pci_reference": "Business Benefits",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["benefits", "roi", "business-case"]
+    },
+    {
+      "id": "EXEC-018",
+      "track": "executive",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is 'scope reduction' in PCI DSS context?",
+      "options": [
+        "A. Reducing the number of requirements you need to meet",
+        "B. Techniques to minimize the systems and processes subject to PCI DSS",
+        "C. Reducing the frequency of assessments",
+        "D. Limiting the number of card brands you accept"
+      ],
+      "correct_answer": "B",
+      "explanation": "Scope reduction involves using techniques like tokenization, P2PE, and network segmentation to minimize the systems and processes that fall under PCI DSS requirements, reducing compliance effort and risk.",
+      "pci_reference": "PCI DSS Scoping",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scope", "scope-reduction", "strategy"]
+    },
+    {
+      "id": "EXEC-019",
+      "track": "executive",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is tokenization in the context of payment security?",
+      "options": [
+        "A. A cryptocurrency payment method",
+        "B. Replacing sensitive card data with a non-sensitive substitute value",
+        "C. A type of network firewall",
+        "D. A two-factor authentication method"
+      ],
+      "correct_answer": "B",
+      "explanation": "Tokenization replaces cardholder data with a non-sensitive token that can be used for processing but cannot be reversed to obtain the original card number, reducing scope and risk.",
+      "pci_reference": "Tokenization Guidance",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["tokenization", "scope-reduction", "technology"]
+    },
+    {
+      "id": "EXEC-020",
+      "track": "executive",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is P2PE?",
+      "options": [
+        "A. Person-to-Person Encryption",
+        "B. Point-to-Point Encryption",
+        "C. Payment-to-Payment Exchange",
+        "D. Primary-to-Primary Encryption"
+      ],
+      "correct_answer": "B",
+      "explanation": "P2PE (Point-to-Point Encryption) is a PCI-validated solution that encrypts card data from the point of interaction until it reaches the secure decryption environment, significantly reducing PCI DSS scope.",
+      "pci_reference": "P2PE Standard",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["p2pe", "encryption", "scope-reduction"]
+    },
+    {
+      "id": "EXEC-021",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the current version of PCI DSS?",
+      "options": [
+        "A. Version 3.2.1",
+        "B. Version 4.0",
+        "C. Version 4.0.1",
+        "D. Version 5.0"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS v4.0.1 is the current version, released in June 2024. Version 4.0 was released in March 2022, and v4.0.1 contains clarifications and minor updates.",
+      "pci_reference": "PCI DSS Versions",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["version", "v4", "current"]
+    },
+    {
+      "id": "EXEC-022",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the 'Customized Approach' introduced in PCI DSS v4.0?",
+      "options": [
+        "A. A way to avoid PCI DSS requirements entirely",
+        "B. A flexible method to meet security objectives with alternative controls",
+        "C. A simplified version of PCI DSS for small businesses",
+        "D. An automated compliance assessment tool"
+      ],
+      "correct_answer": "B",
+      "explanation": "The Customized Approach allows organizations to use innovative or alternative controls to meet PCI DSS security objectives, providing flexibility for risk-mature organizations.",
+      "pci_reference": "Customized Approach",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["v4", "customized-approach", "flexibility"]
+    },
+    {
+      "id": "EXEC-023",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What are 'future-dated' requirements in PCI DSS v4.0?",
+      "options": [
+        "A. Requirements that won't take effect until 2030",
+        "B. Requirements considered best practice until March 31, 2025, then mandatory",
+        "C. Optional requirements that organizations can choose to implement",
+        "D. Requirements that only apply to future contracts"
+      ],
+      "correct_answer": "B",
+      "explanation": "Future-dated requirements in PCI DSS v4.0 are considered best practices until March 31, 2025, after which they become mandatory. This gives organizations time to implement new controls.",
+      "pci_reference": "PCI DSS v4.0 Timeline",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["v4", "future-dated", "timeline"]
+    },
+    {
+      "id": "EXEC-024",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Which of the following is a key change in PCI DSS v4.0?",
+      "options": [
+        "A. Reduced number of requirements",
+        "B. Requirement for documented roles and responsibilities",
+        "C. Elimination of vulnerability scanning requirements",
+        "D. Removal of encryption requirements"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS v4.0 requires formal documentation of roles and responsibilities for each requirement area, annual scope confirmation, and other governance improvements.",
+      "pci_reference": "PCI DSS v4.0 Changes",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["v4", "changes", "governance"]
+    },
+    {
+      "id": "EXEC-025",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is a 'Targeted Risk Analysis' (TRA) in PCI DSS v4.0?",
+      "options": [
+        "A. An analysis performed only after a security incident",
+        "B. A risk-based analysis to determine frequency of certain activities or justify customized controls",
+        "C. An assessment performed by external auditors only",
+        "D. A one-time analysis during initial PCI DSS implementation"
+      ],
+      "correct_answer": "B",
+      "explanation": "TRAs in PCI DSS v4.0 allow organizations to use risk analysis to determine appropriate frequencies for certain activities and are required when using the Customized Approach.",
+      "pci_reference": "Targeted Risk Analysis",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["v4", "tra", "risk-analysis"]
+    },
+    {
+      "id": "EXEC-026",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Which of the following is considered 'Sensitive Authentication Data' that must never be stored after authorization?",
+      "options": [
+        "A. Cardholder name",
+        "B. Expiration date",
+        "C. CVV2/CVC2 (card verification code)",
+        "D. Primary Account Number"
+      ],
+      "correct_answer": "C",
+      "explanation": "CVV2/CVC2, full track data, and PINs are Sensitive Authentication Data that must never be stored after authorization, even if encrypted.",
+      "pci_reference": "Requirement 3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["data-types", "sad", "storage"]
+    },
+    {
+      "id": "EXEC-027",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is an 'acquiring bank' in the payment card ecosystem?",
+      "options": [
+        "A. The bank that issues credit cards to consumers",
+        "B. The bank that has a relationship with merchants to process their card transactions",
+        "C. A bank that is acquiring another bank",
+        "D. The central bank that regulates all card transactions"
+      ],
+      "correct_answer": "B",
+      "explanation": "An acquiring bank (or merchant bank) has a contractual relationship with merchants to process their card transactions and is often the entity that enforces PCI DSS compliance requirements.",
+      "pci_reference": "Payment Ecosystem",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["ecosystem", "acquirer", "fundamentals"]
+    },
+    {
+      "id": "EXEC-028",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the purpose of PCI DSS Requirement 12?",
+      "options": [
+        "A. Network security controls",
+        "B. Data encryption",
+        "C. Information security policies and programs",
+        "D. Vulnerability scanning"
+      ],
+      "correct_answer": "C",
+      "explanation": "Requirement 12 covers maintaining information security policies and programs, including security policy documentation, risk assessments, training, and incident response planning.",
+      "pci_reference": "Requirement 12",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["requirement-12", "governance", "policy"]
+    },
+    {
+      "id": "EXEC-029",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often should security awareness training be provided to personnel?",
+      "options": [
+        "A. Only during initial onboarding",
+        "B. At least annually",
+        "C. Every five years",
+        "D. Only after a security incident"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires security awareness training at onboarding and at least annually thereafter. The training should cover current threats and the organization's security policies.",
+      "pci_reference": "Requirement 12.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["training", "awareness", "governance"]
+    },
+    {
+      "id": "EXEC-030",
+      "track": "executive",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "If your organization uses a third-party service provider for payment processing, who is responsible for their PCI DSS compliance?",
+      "options": [
+        "A. The service provider only",
+        "B. Your organization only",
+        "C. Both - you must verify their compliance and may share responsibility for certain requirements",
+        "D. The card brands"
+      ],
+      "correct_answer": "C",
+      "explanation": "While service providers are responsible for their own compliance, organizations must verify their compliance status and may share responsibility for certain requirements. This must be documented in agreements.",
+      "pci_reference": "Requirement 12.8",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["third-party", "service-provider", "shared-responsibility"]
+    },
+    {
+      "id": "EXEC-031",
+      "track": "executive",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What document should you obtain from PCI-compliant service providers?",
+      "options": [
+        "A. Their complete ROC report",
+        "B. An Attestation of Compliance (AOC)",
+        "C. Their internal audit reports",
+        "D. Employee background check results"
+      ],
+      "correct_answer": "B",
+      "explanation": "Organizations should obtain an Attestation of Compliance (AOC) from their service providers to verify their PCI DSS compliance status. The AOC summarizes compliance without revealing sensitive details.",
+      "pci_reference": "Requirement 12.8",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["aoc", "service-provider", "documentation"]
+    },
+    {
+      "id": "EXEC-032",
+      "track": "executive",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is network segmentation in PCI DSS context?",
+      "options": [
+        "A. Dividing your network to isolate the CDE from other networks",
+        "B. Using multiple internet service providers",
+        "C. Splitting one server into multiple virtual machines",
+        "D. Creating multiple user accounts"
+      ],
+      "correct_answer": "A",
+      "explanation": "Network segmentation isolates the cardholder data environment from other networks, reducing PCI DSS scope and limiting the potential impact of a breach.",
+      "pci_reference": "Network Segmentation Guidance",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["segmentation", "scope-reduction", "network"]
+    },
+    {
+      "id": "EXEC-033",
+      "track": "executive",
+      "module": 4,
+      "type": "true_false",
+      "difficulty": "medium",
+      "question": "Network segmentation is a PCI DSS requirement.",
+      "correct_answer": "False",
+      "explanation": "Network segmentation is not required by PCI DSS, but it is strongly recommended as it can significantly reduce scope and improve security posture.",
+      "pci_reference": "Network Segmentation",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["segmentation", "scope", "optional"]
+    },
+    {
+      "id": "EXEC-034",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "When did PCI DSS v3.2.1 retire?",
+      "options": [
+        "A. March 31, 2023",
+        "B. March 31, 2024",
+        "C. December 31, 2024",
+        "D. March 31, 2025"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS v3.2.1 was retired on March 31, 2024. After this date, all assessments must be against v4.0 or later.",
+      "pci_reference": "PCI DSS Version Timeline",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["v4", "timeline", "transition"]
+    },
+    {
+      "id": "EXEC-035",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is an ISA in PCI DSS context?",
+      "options": [
+        "A. Internet Security Alliance",
+        "B. Internal Security Assessor",
+        "C. Information System Administrator",
+        "D. Integrated Security Architecture"
+      ],
+      "correct_answer": "B",
+      "explanation": "An ISA (Internal Security Assessor) is an internal employee who has been trained and certified by the PCI SSC to conduct internal PCI DSS assessments for their organization.",
+      "pci_reference": "ISA Program",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["assessment", "isa", "internal"]
+    },
+    {
+      "id": "EXEC-036",
+      "track": "executive",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "Within what timeframe should a suspected breach typically be reported to your acquirer?",
+      "options": [
+        "A. Within 1 week",
+        "B. Within 24-48 hours",
+        "C. Within 30 days",
+        "D. Only after investigation is complete"
+      ],
+      "correct_answer": "B",
+      "explanation": "Most acquirer agreements require breach notification within 24-48 hours of suspecting a compromise. Prompt notification is critical for limiting damage and meeting contractual obligations.",
+      "pci_reference": "Breach Response",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["breach", "notification", "timeline"]
+    },
+    {
+      "id": "EXEC-037",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is the Primary Account Number (PAN)?",
+      "options": [
+        "A. The CVV security code",
+        "B. The 14-19 digit number on the front of a payment card",
+        "C. The cardholder's billing address",
+        "D. The card's expiration date"
+      ],
+      "correct_answer": "B",
+      "explanation": "The PAN is the unique payment card number (typically 14-19 digits) that identifies the cardholder account. Protecting the PAN is central to PCI DSS.",
+      "pci_reference": "Data Elements",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["pan", "data-types", "fundamentals"]
+    },
+    {
+      "id": "EXEC-038",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What does the AOC (Attestation of Compliance) document?",
+      "options": [
+        "A. Detailed technical findings from an assessment",
+        "B. A high-level summary of compliance status and scope",
+        "C. Employee training records",
+        "D. Network architecture details"
+      ],
+      "correct_answer": "B",
+      "explanation": "The AOC is a summary document attesting to an organization's compliance status, the scope of the assessment, and the assessment methodology used. It accompanies either a ROC or SAQ.",
+      "pci_reference": "AOC Documentation",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["aoc", "documentation", "validation"]
+    },
+    {
+      "id": "EXEC-039",
+      "track": "executive",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is the 'shared responsibility model' in cloud PCI DSS compliance?",
+      "options": [
+        "A. The cloud provider is fully responsible for all PCI DSS requirements",
+        "B. Responsibilities are divided between the cloud provider and customer based on the service model",
+        "C. Only the customer is responsible regardless of cloud usage",
+        "D. Neither party has compliance responsibilities"
+      ],
+      "correct_answer": "B",
+      "explanation": "In cloud environments, PCI DSS responsibilities are shared based on the service model (IaaS, PaaS, SaaS). Organizations must understand and document which requirements each party is responsible for.",
+      "pci_reference": "Cloud Computing Guidelines",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["cloud", "shared-responsibility", "scope"]
+    },
+    {
+      "id": "EXEC-040",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the minimum password length required by PCI DSS v4.0?",
+      "options": [
+        "A. 7 characters",
+        "B. 8 characters",
+        "C. 10 characters",
+        "D. 12 characters"
+      ],
+      "correct_answer": "D",
+      "explanation": "PCI DSS v4.0 requires a minimum password length of 12 characters (increased from 7 in previous versions), unless the system cannot support 12 characters, in which case the minimum is 8.",
+      "pci_reference": "Requirement 8.3.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["v4", "password", "authentication"]
+    },
+    {
+      "id": "EXEC-041",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is an ASV scan?",
+      "options": [
+        "A. An internal network scan",
+        "B. An external vulnerability scan by an Approved Scanning Vendor",
+        "C. An antivirus software scan",
+        "D. A physical security assessment"
+      ],
+      "correct_answer": "B",
+      "explanation": "ASV (Approved Scanning Vendor) scans are external vulnerability scans performed by PCI SSC-approved vendors. They are required quarterly for organizations with internet-facing systems.",
+      "pci_reference": "Requirement 11.3.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["asv", "scanning", "testing"]
+    },
+    {
+      "id": "EXEC-042",
+      "track": "executive",
+      "module": 3,
+      "type": "scenario",
+      "difficulty": "hard",
+      "question": "Your CISO reports that a security researcher has found evidence of your customer card data on a dark web marketplace. What should be your first priority?",
+      "options": [
+        "A. Issue a public press release immediately",
+        "B. Engage legal counsel and begin evidence preservation for breach response",
+        "C. Shut down all payment processing immediately",
+        "D. Wait to see if customers report fraud"
+      ],
+      "correct_answer": "B",
+      "explanation": "Engaging legal counsel and preserving evidence should be immediate priorities. Premature public statements or system changes could compromise investigation and legal position.",
+      "pci_reference": "Breach Response",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["breach", "incident-response", "decision-making"]
+    },
+    {
+      "id": "EXEC-043",
+      "track": "executive",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the benefit of using a PCI-validated P2PE solution?",
+      "options": [
+        "A. Complete exemption from PCI DSS",
+        "B. Significant scope reduction - eligible for SAQ P2PE",
+        "C. Lower transaction fees from all processors",
+        "D. Automatic Level 1 merchant status"
+      ],
+      "correct_answer": "B",
+      "explanation": "Using a PCI-validated P2PE solution significantly reduces scope because card data is encrypted at the point of interaction and cannot be decrypted in the merchant's environment.",
+      "pci_reference": "P2PE Standard",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["p2pe", "scope-reduction", "saq"]
+    },
+    {
+      "id": "EXEC-044",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What new requirement in PCI DSS v4.0 addresses web skimming attacks (like Magecart)?",
+      "options": [
+        "A. Requirement 5 - Anti-malware",
+        "B. Requirement 6.4.3 and 11.6.1 - Payment page script management",
+        "C. Requirement 1 - Network security",
+        "D. Requirement 9 - Physical security"
+      ],
+      "correct_answer": "B",
+      "explanation": "Requirements 6.4.3 and 11.6.1 address payment page script integrity and change detection, specifically targeting web skimming attacks that inject malicious scripts into payment pages.",
+      "pci_reference": "Requirements 6.4.3, 11.6.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["v4", "web-skimming", "magecart"]
+    },
+    {
+      "id": "EXEC-045",
+      "track": "executive",
+      "module": 2,
+      "type": "true_false",
+      "difficulty": "medium",
+      "question": "An organization must be continuously compliant with PCI DSS, not just at the time of annual assessment.",
+      "correct_answer": "True",
+      "explanation": "PCI DSS compliance is an ongoing requirement, not a point-in-time achievement. Organizations must maintain controls throughout the year, with annual validation confirming this continuous compliance.",
+      "pci_reference": "Continuous Compliance",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["continuous", "compliance", "governance"]
+    },
+    {
+      "id": "EXEC-046",
+      "track": "executive",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What typically happens to a merchant's PCI DSS validation requirements after a confirmed data breach?",
+      "options": [
+        "A. No change to validation requirements",
+        "B. Enhanced requirements including mandatory ROC assessment",
+        "C. Reduced requirements due to recent security review",
+        "D. Exemption from validation for one year"
+      ],
+      "correct_answer": "B",
+      "explanation": "After a breach, merchants typically face enhanced validation requirements, often including a mandatory ROC assessment (even if previously SAQ-eligible) and more frequent monitoring.",
+      "pci_reference": "Breach Response",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["breach", "consequences", "validation"]
+    },
+    {
+      "id": "EXEC-047",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "Which of the following payment channels would typically bring card data into your environment?",
+      "options": [
+        "A. Using a hosted payment page where customers enter cards on the provider's site",
+        "B. Using P2PE terminals that encrypt at swipe",
+        "C. Processing cards through your own e-commerce application",
+        "D. Using tokenized recurring billing"
+      ],
+      "correct_answer": "C",
+      "explanation": "Processing cards through your own e-commerce application brings card data into your environment, expanding your CDE scope. Other options keep card data with third parties or encrypted.",
+      "pci_reference": "Scoping",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scope", "payment-channels", "ecommerce"]
+    },
+    {
+      "id": "EXEC-048",
+      "track": "executive",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "From an executive perspective, what should drive the decision to invest in PCI DSS compliance?",
+      "options": [
+        "A. Only avoiding fines",
+        "B. Risk management - protecting the business, customers, and brand",
+        "C. Only because the payment processor requires it",
+        "D. To be able to advertise as 'PCI Compliant'"
+      ],
+      "correct_answer": "B",
+      "explanation": "While avoiding fines and meeting requirements are important, the primary driver should be risk management - protecting customers' data, the organization's reputation, and long-term business viability.",
+      "pci_reference": "Business Case for Compliance",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["risk-management", "business-case", "leadership"]
+    },
+    {
+      "id": "EXEC-049",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What does PCI DSS v4.0 require regarding annual scope confirmation?",
+      "options": [
+        "A. No formal requirement",
+        "B. Documented scope confirmation at least annually and after significant changes",
+        "C. Only required for Level 1 merchants",
+        "D. Only required after a breach"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS v4.0 formalizes the requirement to document and confirm PCI DSS scope at least annually and after any significant changes to the in-scope environment.",
+      "pci_reference": "Requirement 12.5.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["v4", "scoping", "governance"]
+    },
+    {
+      "id": "EXEC-050",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the purpose of penetration testing in PCI DSS?",
+      "options": [
+        "A. To find bugs in software",
+        "B. To test network speed",
+        "C. To simulate real-world attacks and validate security controls",
+        "D. To train security personnel"
+      ],
+      "correct_answer": "C",
+      "explanation": "Penetration testing simulates real-world attacks to validate that security controls effectively protect the cardholder data environment. It's required at least annually and after significant changes.",
+      "pci_reference": "Requirement 11.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["penetration-testing", "testing", "validation"]
+    },
+    {
+      "id": "EXEC-051",
+      "track": "executive",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is an Account Data Compromise (ADC)?",
+      "options": [
+        "A. A type of payment fraud",
+        "B. An incident where cardholder data may have been exposed or stolen",
+        "C. A failed PCI DSS assessment",
+        "D. A bank account being overdrawn"
+      ],
+      "correct_answer": "B",
+      "explanation": "An ADC is any incident that results in unauthorized access to, or exposure of, cardholder data. Card brands track ADCs and may impose penalties based on the number of cards at risk.",
+      "pci_reference": "ADC Penalties",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["adc", "breach", "consequences"]
+    },
+    {
+      "id": "EXEC-052",
+      "track": "executive",
+      "module": 4,
+      "type": "true_false",
+      "difficulty": "hard",
+      "question": "Using a PCI-compliant payment processor transfers all PCI DSS responsibility to that processor.",
+      "correct_answer": "False",
+      "explanation": "While using compliant processors reduces scope, the merchant retains some responsibilities. These shared responsibilities must be documented, and merchants must still validate their own compliance.",
+      "pci_reference": "Shared Responsibility",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["shared-responsibility", "service-provider", "scope"]
+    },
+    {
+      "id": "EXEC-053",
+      "track": "executive",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Which organization is NOT one of the founding members of the PCI Security Standards Council?",
+      "options": [
+        "A. Visa",
+        "B. Mastercard",
+        "C. PayPal",
+        "D. American Express"
+      ],
+      "correct_answer": "C",
+      "explanation": "The PCI SSC was founded by Visa, Mastercard, American Express, Discover, and JCB. PayPal, while a major payment company, is not a founding member of the council.",
+      "pci_reference": "PCI SSC History",
+      "source_url": "https://www.pcisecuritystandards.org/about_us/",
+      "tags": ["pci-ssc", "governance", "history"]
+    },
+    {
+      "id": "EXEC-054",
+      "track": "executive",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is the 'Defined Approach' vs 'Customized Approach' in PCI DSS v4.0?",
+      "options": [
+        "A. Defined is for large companies, Customized is for small companies",
+        "B. Defined follows prescriptive requirements, Customized allows alternative controls meeting security objectives",
+        "C. Defined is mandatory, Customized is optional",
+        "D. They are the same thing with different names"
+      ],
+      "correct_answer": "B",
+      "explanation": "The Defined Approach follows the stated requirements with prescriptive testing. The Customized Approach allows organizations to use alternative controls that meet the security objective, with appropriate documentation and risk analysis.",
+      "pci_reference": "v4.0 Approaches",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["v4", "defined-approach", "customized-approach"]
+    },
+    {
+      "id": "EXEC-055",
+      "track": "executive",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often must an incident response plan be tested according to PCI DSS?",
+      "options": [
+        "A. Monthly",
+        "B. At least annually",
+        "C. Every two years",
+        "D. Only after an actual incident"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires that incident response plans be tested at least annually to ensure personnel are prepared and the plan is effective when needed.",
+      "pci_reference": "Requirement 12.10.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["incident-response", "testing", "governance"]
+    }
+  ]
+}

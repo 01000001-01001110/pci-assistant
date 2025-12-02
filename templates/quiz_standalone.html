@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCI DSS Training Quiz</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #16a34a;
+            --error: #dc2626;
+            --warning: #ca8a04;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .header p {
+            color: var(--text-light);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Quiz Setup */
+        .setup-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .setup-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .setup-section select,
+        .setup-section input[type="file"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        /* Question */
+        .question-number {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-meta {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-easy { background: #dcfce7; color: #166534; }
+        .badge-medium { background: #fef9c3; color: #854d0e; }
+        .badge-hard { background: #fee2e2; color: #991b1b; }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: #f1f5f9;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: #f0fdf4;
+        }
+
+        .option.incorrect {
+            border-color: var(--error);
+            background: #fef2f2;
+        }
+
+        .option-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .option.selected .option-radio {
+            border-color: var(--primary);
+        }
+
+        .option.selected .option-radio::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .option.correct .option-radio {
+            border-color: var(--success);
+            background: var(--success);
+        }
+
+        .option.correct .option-radio::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .option.incorrect .option-radio {
+            border-color: var(--error);
+            background: var(--error);
+        }
+
+        .option.incorrect .option-radio::after {
+            content: '✗';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        /* Explanation */
+        .explanation {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .explanation h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .explanation p {
+            margin-bottom: 0.5rem;
+        }
+
+        .explanation .reference {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .explanation .reference a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .explanation .reference a:hover {
+            text-decoration: underline;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            gap: 1rem;
+        }
+
+        /* Results */
+        .results-summary {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-circle.pass {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            border: 4px solid var(--success);
+        }
+
+        .score-circle.fail {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border: 4px solid var(--error);
+        }
+
+        .score-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .score-circle.pass .score-number { color: var(--success); }
+        .score-circle.fail .score-number { color: var(--error); }
+
+        .score-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        /* Results detail */
+        .results-detail {
+            margin-top: 2rem;
+        }
+
+        .results-detail h3 {
+            margin-bottom: 1rem;
+        }
+
+        .result-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .result-icon.correct { background: var(--success); }
+        .result-icon.incorrect { background: var(--error); }
+
+        .result-content {
+            flex: 1;
+        }
+
+        .result-question {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .result-answer {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* JSON Output */
+        .json-output {
+            margin-top: 2rem;
+        }
+
+        .json-output h3 {
+            margin-bottom: 1rem;
+        }
+
+        .json-container {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.75rem;
+            overflow-x: auto;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .copy-btn {
+            margin-top: 0.5rem;
+        }
+
+        /* Utility */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Demo Quiz Bank */
+        .demo-info {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 640px) {
+            .results-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ PCI DSS Training Quiz</h1>
+            <p>Test your knowledge of payment card security</p>
+        </div>
+
+        <!-- Setup Screen -->
+        <div id="setup-screen" class="card">
+            <h2>Quiz Setup</h2>
+            
+            <div class="demo-info">
+                <strong>📁 Load a Quiz Bank:</strong> Select a JSON quiz bank file to begin. Quiz banks should follow the PCI DSS quiz format with questions, options, and correct answers.
+            </div>
+
+            <div class="setup-section">
+                <label for="quiz-file">Select Quiz Bank File (JSON)</label>
+                <input type="file" id="quiz-file" accept=".json">
+            </div>
+
+            <div class="setup-section">
+                <label for="num-questions">Number of Questions</label>
+                <select id="num-questions">
+                    <option value="10">10 Questions (Quick)</option>
+                    <option value="20">20 Questions (Standard)</option>
+                    <option value="30">30 Questions</option>
+                    <option value="50" selected>50 Questions (Full)</option>
+                    <option value="all">All Questions</option>
+                </select>
+            </div>
+
+            <div class="setup-section">
+                <label for="difficulty">Difficulty Filter</label>
+                <select id="difficulty">
+                    <option value="all" selected>All Difficulties</option>
+                    <option value="easy">Easy Only</option>
+                    <option value="medium">Medium Only</option>
+                    <option value="hard">Hard Only</option>
+                </select>
+            </div>
+
+            <div class="setup-section">
+                <label for="shuffle">Randomize Questions</label>
+                <select id="shuffle">
+                    <option value="yes" selected>Yes - Shuffle Questions</option>
+                    <option value="no">No - Keep Original Order</option>
+                </select>
+            </div>
+
+            <button id="start-btn" class="btn btn-primary" disabled>Start Quiz</button>
+            <p id="load-status" style="margin-top: 1rem; color: var(--text-light);"></p>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden">
+            <div class="card">
+                <div class="progress-container">
+                    <div class="progress-text">
+                        <span id="progress-label">Question 1 of 10</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="question-meta">
+                    <span id="difficulty-badge" class="badge badge-medium">Medium</span>
+                    <span id="module-badge" class="badge" style="background: #e0e7ff; color: #3730a3;">Module 1</span>
+                </div>
+
+                <div class="question-number" id="question-id">ID: EXEC-001</div>
+                <div class="question-text" id="question-text">
+                    Loading question...
+                </div>
+
+                <div class="options" id="options-container">
+                    <!-- Options will be dynamically inserted -->
+                </div>
+
+                <div id="explanation" class="explanation hidden">
+                    <h4>Explanation</h4>
+                    <p id="explanation-text"></p>
+                    <div class="reference">
+                        <strong>PCI Reference:</strong> <span id="pci-reference"></span><br>
+                        <span id="source-link"></span>
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button id="prev-btn" class="btn btn-secondary" disabled>← Previous</button>
+                    <button id="next-btn" class="btn btn-primary" disabled>Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden">
+            <div class="card">
+                <div class="results-summary">
+                    <div id="score-circle" class="score-circle pass">
+                        <div class="score-number" id="score-percent">85%</div>
+                        <div class="score-label">Score</div>
+                    </div>
+                    <h2 id="result-title">Congratulations!</h2>
+                    <p id="result-message">You passed the quiz.</p>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="stat-correct">17</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="stat-incorrect">3</div>
+                        <div class="stat-label">Incorrect</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="stat-total">20</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button id="review-btn" class="btn btn-secondary">Review Answers</button>
+                    <button id="restart-btn" class="btn btn-primary">Take Another Quiz</button>
+                </div>
+            </div>
+
+            <!-- Review Section -->
+            <div id="review-section" class="card hidden">
+                <h3>Question Review</h3>
+                <div id="review-list" class="results-detail">
+                    <!-- Review items will be inserted here -->
+                </div>
+            </div>
+
+            <!-- JSON Output -->
+            <div class="card json-output">
+                <h3>Results Data (JSON)</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-light); font-size: 0.875rem;">
+                    This JSON can be used by the PCI Trainer agent to track progress and provide personalized feedback.
+                </p>
+                <div class="json-container">
+                    <pre id="json-output"></pre>
+                </div>
+                <button id="copy-json" class="btn btn-secondary copy-btn">Copy JSON</button>
+                <button id="download-json" class="btn btn-secondary copy-btn">Download JSON</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz State
+        let quizData = null;
+        let questions = [];
+        let currentIndex = 0;
+        let answers = {};
+        let showingExplanation = false;
+
+        // DOM Elements
+        const setupScreen = document.getElementById('setup-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const quizFileInput = document.getElementById('quiz-file');
+        const startBtn = document.getElementById('start-btn');
+        const loadStatus = document.getElementById('load-status');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const copyJsonBtn = document.getElementById('copy-json');
+        const downloadJsonBtn = document.getElementById('download-json');
+
+        // Event Listeners
+        quizFileInput.addEventListener('change', handleFileLoad);
+        startBtn.addEventListener('click', startQuiz);
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        reviewBtn.addEventListener('click', toggleReview);
+        restartBtn.addEventListener('click', restartQuiz);
+        copyJsonBtn.addEventListener('click', copyJson);
+        downloadJsonBtn.addEventListener('click', downloadJson);
+
+        // File Loading
+        function handleFileLoad(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    quizData = JSON.parse(e.target.result);
+                    if (validateQuizData(quizData)) {
+                        loadStatus.textContent = `✅ Loaded: ${quizData.metadata?.track || 'Unknown'} track with ${quizData.questions.length} questions`;
+                        loadStatus.style.color = 'var(--success)';
+                        startBtn.disabled = false;
+                    } else {
+                        throw new Error('Invalid quiz format');
+                    }
+                } catch (err) {
+                    loadStatus.textContent = '❌ Error: Invalid quiz file format';
+                    loadStatus.style.color = 'var(--error)';
+                    startBtn.disabled = true;
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function validateQuizData(data) {
+            if (!data || !data.questions || !Array.isArray(data.questions)) return false;
+            if (data.questions.length === 0) return false;
+            
+            // Check first question has required fields
+            const q = data.questions[0];
+            return q.question && q.options && q.correct_answer;
+        }
+
+        // Quiz Start
+        function startQuiz() {
+            const numQuestions = document.getElementById('num-questions').value;
+            const difficulty = document.getElementById('difficulty').value;
+            const shuffle = document.getElementById('shuffle').value === 'yes';
+
+            // Filter questions
+            let filtered = [...quizData.questions];
+            if (difficulty !== 'all') {
+                filtered = filtered.filter(q => q.difficulty === difficulty);
+            }
+
+            // Shuffle if requested
+            if (shuffle) {
+                filtered = shuffleArray(filtered);
+            }
+
+            // Limit number
+            if (numQuestions !== 'all') {
+                filtered = filtered.slice(0, parseInt(numQuestions));
+            }
+
+            if (filtered.length === 0) {
+                loadStatus.textContent = '❌ No questions match your filters';
+                loadStatus.style.color = 'var(--error)';
+                return;
+            }
+
+            questions = filtered;
+            currentIndex = 0;
+            answers = {};
+            showingExplanation = false;
+
+            setupScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            resultsScreen.classList.add('hidden');
+
+            renderQuestion();
+        }
+
+        function shuffleArray(arr) {
+            const shuffled = [...arr];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Question Rendering
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            
+            // Update progress
+            const progress = ((currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progress-label').textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+            document.getElementById('progress-percent').textContent = `${Math.round(progress)}%`;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+
+            // Update badges
+            const diffBadge = document.getElementById('difficulty-badge');
+            diffBadge.textContent = q.difficulty.charAt(0).toUpperCase() + q.difficulty.slice(1);
+            diffBadge.className = `badge badge-${q.difficulty}`;
+            
+            document.getElementById('module-badge').textContent = `Module ${q.module || '?'}`;
+            document.getElementById('question-id').textContent = `ID: ${q.id}`;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Render options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, idx) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+                optionEl.dataset.index = idx;
+                optionEl.dataset.letter = option.charAt(0);
+
+                const userAnswer = answers[q.id];
+                if (userAnswer !== undefined) {
+                    if (option.charAt(0) === userAnswer) {
+                        optionEl.classList.add('selected');
+                    }
+                }
+
+                if (showingExplanation) {
+                    const correctLetter = q.correct_answer;
+                    if (option.charAt(0) === correctLetter) {
+                        optionEl.classList.add('correct');
+                    } else if (option.charAt(0) === userAnswer) {
+                        optionEl.classList.add('incorrect');
+                    }
+                }
+
+                optionEl.innerHTML = `
+                    <div class="option-radio"></div>
+                    <div class="option-text">${option}</div>
+                `;
+
+                if (!showingExplanation) {
+                    optionEl.addEventListener('click', () => selectOption(option.charAt(0)));
+                }
+
+                optionsContainer.appendChild(optionEl);
+            });
+
+            // Explanation
+            const explanationEl = document.getElementById('explanation');
+            if (showingExplanation) {
+                explanationEl.classList.remove('hidden');
+                document.getElementById('explanation-text').textContent = q.explanation;
+                document.getElementById('pci-reference').textContent = q.pci_reference;
+                
+                const sourceLink = document.getElementById('source-link');
+                if (q.source_url) {
+                    sourceLink.innerHTML = `<strong>Source:</strong> <a href="${q.source_url}" target="_blank">${q.source_url}</a>`;
+                } else {
+                    sourceLink.innerHTML = '';
+                }
+            } else {
+                explanationEl.classList.add('hidden');
+            }
+
+            // Navigation buttons
+            prevBtn.disabled = currentIndex === 0;
+            
+            if (showingExplanation) {
+                if (currentIndex === questions.length - 1) {
+                    nextBtn.textContent = 'View Results';
+                } else {
+                    nextBtn.textContent = 'Next →';
+                }
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.textContent = 'Check Answer';
+                nextBtn.disabled = answers[q.id] === undefined;
+            }
+        }
+
+        function selectOption(letter) {
+            const q = questions[currentIndex];
+            answers[q.id] = letter;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showingExplanation = answers[questions[currentIndex].id] !== undefined;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const q = questions[currentIndex];
+
+            if (!showingExplanation) {
+                // Show explanation
+                showingExplanation = true;
+                renderQuestion();
+            } else {
+                // Move to next question or results
+                if (currentIndex < questions.length - 1) {
+                    currentIndex++;
+                    showingExplanation = answers[questions[currentIndex].id] !== undefined;
+                    renderQuestion();
+                } else {
+                    showResults();
+                }
+            }
+        }
+
+        // Results
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+
+            const results = calculateResults();
+            const passed = results.percentage >= (quizData.metadata?.passing_score || 70);
+
+            // Score circle
+            const scoreCircle = document.getElementById('score-circle');
+            scoreCircle.className = `score-circle ${passed ? 'pass' : 'fail'}`;
+            document.getElementById('score-percent').textContent = `${results.percentage}%`;
+
+            // Title and message
+            document.getElementById('result-title').textContent = passed ? 'Congratulations! 🎉' : 'Keep Learning! 📚';
+            document.getElementById('result-message').textContent = passed 
+                ? `You passed with ${results.percentage}%. Great job!`
+                : `You scored ${results.percentage}%. ${quizData.metadata?.passing_score || 70}% is required to pass.`;
+
+            // Stats
+            document.getElementById('stat-correct').textContent = results.correct;
+            document.getElementById('stat-incorrect').textContent = results.incorrect;
+            document.getElementById('stat-total').textContent = results.total;
+
+            // JSON output
+            const jsonOutput = generateJsonOutput(results);
+            document.getElementById('json-output').textContent = JSON.stringify(jsonOutput, null, 2);
+
+            // Hide review section initially
+            document.getElementById('review-section').classList.add('hidden');
+        }
+
+        function calculateResults() {
+            let correct = 0;
+            let incorrect = 0;
+
+            questions.forEach(q => {
+                if (answers[q.id] === q.correct_answer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+
+            return {
+                correct,
+                incorrect,
+                total: questions.length,
+                percentage: Math.round((correct / questions.length) * 100)
+            };
+        }
+
+        function generateJsonOutput(results) {
+            const now = new Date().toISOString();
+            const questionResults = questions.map(q => ({
+                id: q.id,
+                question: q.question,
+                user_answer: answers[q.id] || null,
+                correct_answer: q.correct_answer,
+                is_correct: answers[q.id] === q.correct_answer,
+                difficulty: q.difficulty,
+                module: q.module,
+                pci_reference: q.pci_reference,
+                tags: q.tags || []
+            }));
+
+            // Analyze weak areas
+            const weakAreas = {};
+            questionResults.filter(r => !r.is_correct).forEach(r => {
+                (r.tags || []).forEach(tag => {
+                    weakAreas[tag] = (weakAreas[tag] || 0) + 1;
+                });
+                if (r.pci_reference) {
+                    weakAreas[r.pci_reference] = (weakAreas[r.pci_reference] || 0) + 1;
+                }
+            });
+
+            return {
+                quiz_metadata: {
+                    track: quizData.metadata?.track || 'unknown',
+                    completed_at: now,
+                    passing_score: quizData.metadata?.passing_score || 70
+                },
+                summary: {
+                    total_questions: results.total,
+                    correct_answers: results.correct,
+                    incorrect_answers: results.incorrect,
+                    score_percentage: results.percentage,
+                    passed: results.percentage >= (quizData.metadata?.passing_score || 70)
+                },
+                weak_areas: Object.entries(weakAreas)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 10)
+                    .map(([topic, count]) => ({ topic, missed_count: count })),
+                question_results: questionResults
+            };
+        }
+
+        function toggleReview() {
+            const reviewSection = document.getElementById('review-section');
+            const isHidden = reviewSection.classList.contains('hidden');
+
+            if (isHidden) {
+                // Build review list
+                const reviewList = document.getElementById('review-list');
+                reviewList.innerHTML = '';
+
+                questions.forEach((q, idx) => {
+                    const isCorrect = answers[q.id] === q.correct_answer;
+                    const userAnswerText = q.options.find(o => o.charAt(0) === answers[q.id]) || 'Not answered';
+                    const correctAnswerText = q.options.find(o => o.charAt(0) === q.correct_answer);
+
+                    const item = document.createElement('div');
+                    item.className = 'result-item';
+                    item.innerHTML = `
+                        <div class="result-icon ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? '✓' : '✗'}</div>
+                        <div class="result-content">
+                            <div class="result-question">${idx + 1}. ${q.question}</div>
+                            <div class="result-answer">
+                                Your answer: ${userAnswerText}<br>
+                                ${!isCorrect ? `Correct answer: ${correctAnswerText}` : ''}
+                            </div>
+                        </div>
+                    `;
+                    reviewList.appendChild(item);
+                });
+
+                reviewSection.classList.remove('hidden');
+                reviewBtn.textContent = 'Hide Review';
+            } else {
+                reviewSection.classList.add('hidden');
+                reviewBtn.textContent = 'Review Answers';
+            }
+        }
+
+        function copyJson() {
+            const json = document.getElementById('json-output').textContent;
+            navigator.clipboard.writeText(json).then(() => {
+                copyJsonBtn.textContent = 'Copied!';
+                setTimeout(() => {
+                    copyJsonBtn.textContent = 'Copy JSON';
+                }, 2000);
+            });
+        }
+
+        function downloadJson() {
+            const json = document.getElementById('json-output').textContent;
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `pci-quiz-results-${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function restartQuiz() {
+            resultsScreen.classList.add('hidden');
+            setupScreen.classList.remove('hidden');
+            quizData = null;
+            questions = [];
+            currentIndex = 0;
+            answers = {};
+            showingExplanation = false;
+            quizFileInput.value = '';
+            startBtn.disabled = true;
+            loadStatus.textContent = '';
+        }
+    </script>
+</body>
+</html>

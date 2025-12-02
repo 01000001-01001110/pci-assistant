@@ -1,0 +1,1040 @@
+{
+  "metadata": {
+    "track": "engineer",
+    "version": "1.0",
+    "created": "2024-12-01",
+    "updated": "2024-12-01",
+    "total_questions": 55,
+    "passing_score": 70,
+    "description": "PCI DSS technical quiz for developers, DevOps, and security engineers"
+  },
+  "questions": [
+    {
+      "id": "ENG-001",
+      "track": "engineer",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "easy",
+      "question": "What is the primary purpose of PCI DSS from a technical perspective?",
+      "options": [
+        "A. To standardize payment processing APIs",
+        "B. To protect cardholder data through security controls",
+        "C. To improve payment transaction speed",
+        "D. To reduce development costs"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS establishes technical and operational security controls to protect cardholder data wherever it is stored, processed, or transmitted.",
+      "pci_reference": "PCI DSS Overview",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["fundamentals", "purpose"]
+    },
+    {
+      "id": "ENG-002",
+      "track": "engineer",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Which of the following is NOT a valid method to segment the CDE from other networks?",
+      "options": [
+        "A. Firewalls with deny-all default rules",
+        "B. VLANs with proper ACLs",
+        "C. Air-gapped networks",
+        "D. Using different IP subnets without access controls"
+      ],
+      "correct_answer": "D",
+      "explanation": "Simply using different IP subnets without access controls (firewalls, ACLs) is not valid segmentation. Segmentation requires controls that restrict traffic between zones.",
+      "pci_reference": "Requirement 1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["segmentation", "network", "firewall"]
+    },
+    {
+      "id": "ENG-003",
+      "track": "engineer",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is the PCI DSS requirement for firewall rule reviews?",
+      "options": [
+        "A. Monthly review of all rules",
+        "B. Review at least every six months",
+        "C. Annual review only",
+        "D. No specific review requirement"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS Requirement 1.2.7 requires review of firewall and router rule sets at least every six months to ensure rules are still appropriate and necessary.",
+      "pci_reference": "Requirement 1.2.7",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["firewall", "review", "governance"]
+    },
+    {
+      "id": "ENG-004",
+      "track": "engineer",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the default stance for firewall rules protecting the CDE?",
+      "options": [
+        "A. Allow all traffic by default",
+        "B. Deny all traffic by default, explicitly allow necessary traffic",
+        "C. Allow internal traffic, deny external",
+        "D. No default requirement specified"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires a 'deny all' default configuration for firewalls, with explicit allow rules only for traffic that is necessary for business purposes.",
+      "pci_reference": "Requirement 1.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["firewall", "configuration", "deny-all"]
+    },
+    {
+      "id": "ENG-005",
+      "track": "engineer",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What must be done with vendor-supplied default passwords on in-scope systems?",
+      "options": [
+        "A. Document them securely",
+        "B. Change them before deployment to production",
+        "C. Keep them for recovery purposes",
+        "D. Only change them for administrator accounts"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS Requirement 2.2.2 requires changing all vendor-supplied defaults before installing a system on the network, including passwords, SNMP community strings, and other security parameters.",
+      "pci_reference": "Requirement 2.2.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["hardening", "defaults", "passwords"]
+    },
+    {
+      "id": "ENG-006",
+      "track": "engineer",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Which of the following methods can be used to render PAN unreadable according to PCI DSS?",
+      "options": [
+        "A. Base64 encoding",
+        "B. Strong cryptographic hashing with salt (keyed hashes)",
+        "C. ROT13 cipher",
+        "D. URL encoding"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS allows strong one-way cryptographic hashes (keyed), truncation, index tokens, or strong cryptography with associated key management to render PAN unreadable.",
+      "pci_reference": "Requirement 3.5.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["encryption", "hashing", "pan-protection"]
+    },
+    {
+      "id": "ENG-007",
+      "track": "engineer",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "When displaying PAN, what is the maximum number of digits that can be shown?",
+      "options": [
+        "A. First 4 and last 4 digits",
+        "B. First 6 and last 4 digits",
+        "C. First 6 and any 4 other digits",
+        "D. Any 8 digits"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS allows displaying maximum of the first 6 and last 4 digits of PAN. This is considered truncation and is acceptable for business needs where seeing the full PAN is not necessary.",
+      "pci_reference": "Requirement 3.4.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["truncation", "masking", "display"]
+    },
+    {
+      "id": "ENG-008",
+      "track": "engineer",
+      "module": 3,
+      "type": "true_false",
+      "difficulty": "easy",
+      "question": "It is acceptable to store CVV2/CVC2 (the 3-digit security code) after transaction authorization if it is encrypted.",
+      "correct_answer": "False",
+      "explanation": "CVV2/CVC2, full track data, and PINs are Sensitive Authentication Data that must NEVER be stored after authorization, even if encrypted. This is an absolute prohibition.",
+      "pci_reference": "Requirement 3.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["sad", "storage", "cvv"]
+    },
+    {
+      "id": "ENG-009",
+      "track": "engineer",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is the minimum key length for AES encryption protecting stored cardholder data?",
+      "options": [
+        "A. 128 bits",
+        "B. 192 bits",
+        "C. 256 bits",
+        "D. 512 bits"
+      ],
+      "correct_answer": "A",
+      "explanation": "PCI DSS accepts AES-128 or higher for data encryption. While AES-256 provides more security margin, AES-128 meets the requirement when properly implemented.",
+      "pci_reference": "Requirement 3.5.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["encryption", "aes", "key-length"]
+    },
+    {
+      "id": "ENG-010",
+      "track": "engineer",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the minimum TLS version acceptable for protecting cardholder data in transit?",
+      "options": [
+        "A. TLS 1.0",
+        "B. TLS 1.1",
+        "C. TLS 1.2",
+        "D. Any SSL version"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS requires TLS 1.2 or higher. SSL and early TLS (1.0, 1.1) are not considered strong cryptography and are not acceptable for protecting cardholder data.",
+      "pci_reference": "Requirement 4.2.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["tls", "transmission", "encryption"]
+    },
+    {
+      "id": "ENG-011",
+      "track": "engineer",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "When must cardholder data be encrypted during transmission?",
+      "options": [
+        "A. Only when transmitted over the internet",
+        "B. When transmitted over open, public networks",
+        "C. All transmissions regardless of network type",
+        "D. Only international transmissions"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires encryption when transmitting cardholder data over open, public networks. This includes internet, wireless, and mobile networks.",
+      "pci_reference": "Requirement 4.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["encryption", "transmission", "network"]
+    },
+    {
+      "id": "ENG-012",
+      "track": "engineer",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Which systems require anti-malware according to PCI DSS?",
+      "options": [
+        "A. Only Windows servers",
+        "B. All systems commonly affected by malware",
+        "C. Only systems that store cardholder data",
+        "D. Only systems connected to the internet"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires anti-malware on all systems commonly affected by malicious software. Systems not commonly affected (like many Linux servers) require periodic evaluation.",
+      "pci_reference": "Requirement 5.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["anti-malware", "systems", "protection"]
+    },
+    {
+      "id": "ENG-013",
+      "track": "engineer",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is required for systems deemed not commonly affected by malware?",
+      "options": [
+        "A. No requirements apply",
+        "B. Periodic evaluations to confirm they remain not at risk",
+        "C. Installation of anti-malware anyway",
+        "D. Annual external audit"
+      ],
+      "correct_answer": "B",
+      "explanation": "For systems not commonly affected by malware, PCI DSS requires periodic evaluation (at least annually or when threats evolve) to confirm the system continues to not require anti-malware.",
+      "pci_reference": "Requirement 5.2.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["anti-malware", "evaluation", "linux"]
+    },
+    {
+      "id": "ENG-014",
+      "track": "engineer",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "Within what timeframe must critical security patches be applied according to PCI DSS v4.0?",
+      "options": [
+        "A. Within 7 days",
+        "B. Within 30 days",
+        "C. Within 90 days",
+        "D. Based on risk analysis with no defined timeframe"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS v4.0 Requirement 6.3.3 requires critical and high-risk security patches to be applied within one month (30 days) of release.",
+      "pci_reference": "Requirement 6.3.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["patching", "vulnerability", "timeline"]
+    },
+    {
+      "id": "ENG-015",
+      "track": "engineer",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is required for secure software development according to PCI DSS?",
+      "options": [
+        "A. Using only certified programming languages",
+        "B. Training developers on secure coding and following secure development practices",
+        "C. Outsourcing all development to PCI-certified vendors",
+        "D. Annual third-party code audit only"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires that developers receive training on secure coding techniques and that organizations follow secure development practices throughout the SDLC.",
+      "pci_reference": "Requirement 6.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["secure-development", "training", "sdlc"]
+    },
+    {
+      "id": "ENG-016",
+      "track": "engineer",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "For web applications, what security vulnerabilities must be addressed according to PCI DSS?",
+      "options": [
+        "A. Only SQL injection",
+        "B. OWASP Top 10 or similar industry-recognized vulnerabilities",
+        "C. Only vulnerabilities with CVSS score above 9.0",
+        "D. Only vulnerabilities found by automated scanners"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires addressing common web application vulnerabilities as identified in OWASP Top 10 or similar industry-recognized sources during development.",
+      "pci_reference": "Requirement 6.2.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["web-security", "owasp", "vulnerabilities"]
+    },
+    {
+      "id": "ENG-017",
+      "track": "engineer",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is required for public-facing web applications according to PCI DSS?",
+      "options": [
+        "A. Manual code review only",
+        "B. WAF or application vulnerability assessment, with ongoing protection",
+        "C. Third-party penetration test only",
+        "D. SSL certificate only"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires public-facing web applications to be protected by either automated technical solutions (like WAF) that detect and prevent web-based attacks, or ongoing application security assessments.",
+      "pci_reference": "Requirement 6.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["waf", "web-application", "protection"]
+    },
+    {
+      "id": "ENG-018",
+      "track": "engineer",
+      "module": 7,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the principle behind PCI DSS access control requirements?",
+      "options": [
+        "A. All employees should have full access for flexibility",
+        "B. Access should be granted on a need-to-know basis (least privilege)",
+        "C. Only IT staff should have any access",
+        "D. Access should be based on seniority"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires implementing least privilege - users should only have access to the cardholder data and systems necessary for their job function.",
+      "pci_reference": "Requirement 7.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["access-control", "least-privilege", "need-to-know"]
+    },
+    {
+      "id": "ENG-019",
+      "track": "engineer",
+      "module": 7,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is required for all user accounts accessing the CDE?",
+      "options": [
+        "A. Monthly password changes",
+        "B. Unique user IDs for each individual",
+        "C. Shared accounts with activity logging",
+        "D. Biometric authentication only"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires unique user IDs for every person with computer access. Shared or generic accounts are not permitted as they prevent accountability.",
+      "pci_reference": "Requirement 8.2.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["authentication", "unique-id", "accountability"]
+    },
+    {
+      "id": "ENG-020",
+      "track": "engineer",
+      "module": 7,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "When is multi-factor authentication (MFA) required by PCI DSS v4.0?",
+      "options": [
+        "A. Only for remote access to the CDE",
+        "B. For all access to the CDE and for all remote access into the network",
+        "C. Only for administrator accounts",
+        "D. Only for access from outside the country"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS v4.0 requires MFA for all access into the CDE (not just administrative), plus MFA for all remote network access. This is broader than previous versions.",
+      "pci_reference": "Requirement 8.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["mfa", "authentication", "v4"]
+    },
+    {
+      "id": "ENG-021",
+      "track": "engineer",
+      "module": 7,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What are the password requirements in PCI DSS v4.0?",
+      "options": [
+        "A. 7 characters minimum",
+        "B. 8 characters minimum with complexity",
+        "C. 12 characters minimum with numeric and alphabetic",
+        "D. 16 characters minimum, no other requirements"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS v4.0 requires passwords of at least 12 characters containing both numeric and alphabetic characters. If systems can't support 12, the minimum is 8.",
+      "pci_reference": "Requirement 8.3.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["password", "authentication", "v4"]
+    },
+    {
+      "id": "ENG-022",
+      "track": "engineer",
+      "module": 8,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What events must be logged according to PCI DSS Requirement 10?",
+      "options": [
+        "A. Only failed login attempts",
+        "B. All individual user access to cardholder data, actions by administrators, and security events",
+        "C. Only access to payment application",
+        "D. Only external network traffic"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires logging of all access to cardholder data, all actions by privileged users, access to audit logs, invalid access attempts, and other security-relevant events.",
+      "pci_reference": "Requirement 10.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["logging", "audit", "monitoring"]
+    },
+    {
+      "id": "ENG-023",
+      "track": "engineer",
+      "module": 8,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is the minimum log retention period required by PCI DSS?",
+      "options": [
+        "A. 30 days",
+        "B. 90 days",
+        "C. 12 months, with 3 months immediately available",
+        "D. 7 years"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS requires audit logs to be retained for at least 12 months, with at least the most recent 3 months immediately available for analysis.",
+      "pci_reference": "Requirement 10.5.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["logging", "retention", "storage"]
+    },
+    {
+      "id": "ENG-024",
+      "track": "engineer",
+      "module": 8,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What information must audit log entries contain?",
+      "options": [
+        "A. Just the timestamp and event type",
+        "B. User ID, event type, date/time, success/failure, origin, and identity/name of affected data or resource",
+        "C. Only IP address and action taken",
+        "D. Only for failed events"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires audit logs to contain: user identification, type of event, date and time, success or failure indication, origination of event, and identity or name of affected data/resource.",
+      "pci_reference": "Requirement 10.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["logging", "audit-trail", "detail"]
+    },
+    {
+      "id": "ENG-025",
+      "track": "engineer",
+      "module": 8,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "How often must audit logs be reviewed?",
+      "options": [
+        "A. Weekly",
+        "B. Monthly",
+        "C. Daily",
+        "D. Only after a suspected incident"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS requires daily review of security events, logs of all system components that store/process/transmit CHD, logs of critical system components, and logs of security systems.",
+      "pci_reference": "Requirement 10.4.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["logging", "review", "daily"]
+    },
+    {
+      "id": "ENG-026",
+      "track": "engineer",
+      "module": 9,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often are internal vulnerability scans required?",
+      "options": [
+        "A. Monthly",
+        "B. Quarterly",
+        "C. Annually",
+        "D. Only after significant changes"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires internal vulnerability scans at least quarterly and after any significant change to the network or systems.",
+      "pci_reference": "Requirement 11.3.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scanning", "vulnerability", "quarterly"]
+    },
+    {
+      "id": "ENG-027",
+      "track": "engineer",
+      "module": 9,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "Who must perform external vulnerability scans?",
+      "options": [
+        "A. Any qualified internal staff",
+        "B. An Approved Scanning Vendor (ASV)",
+        "C. The QSA performing the assessment",
+        "D. The organization's IT department"
+      ],
+      "correct_answer": "B",
+      "explanation": "External vulnerability scans must be performed by a PCI SSC Approved Scanning Vendor (ASV). Internal scans can be performed by qualified internal staff.",
+      "pci_reference": "Requirement 11.3.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["asv", "scanning", "external"]
+    },
+    {
+      "id": "ENG-028",
+      "track": "engineer",
+      "module": 9,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "How often is penetration testing required?",
+      "options": [
+        "A. Monthly",
+        "B. Quarterly",
+        "C. At least annually and after significant changes",
+        "D. Every two years"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS requires penetration testing at least annually and after any significant infrastructure or application change. The test must include network and application layer testing.",
+      "pci_reference": "Requirement 11.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["penetration-testing", "annual", "testing"]
+    },
+    {
+      "id": "ENG-029",
+      "track": "engineer",
+      "module": 9,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What must penetration testing validate regarding network segmentation?",
+      "options": [
+        "A. Nothing specific about segmentation",
+        "B. That segmentation controls effectively isolate the CDE from out-of-scope networks",
+        "C. That all systems are on the same network segment",
+        "D. That segmentation exists in documentation"
+      ],
+      "correct_answer": "B",
+      "explanation": "Penetration testing must validate that segmentation methods are operational and effective, and isolate all out-of-scope systems from systems in the CDE.",
+      "pci_reference": "Requirement 11.4.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["penetration-testing", "segmentation", "validation"]
+    },
+    {
+      "id": "ENG-030",
+      "track": "engineer",
+      "module": 10,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What does Requirement 11.6.1 in PCI DSS v4.0 require for payment pages?",
+      "options": [
+        "A. Annual review of payment page code",
+        "B. Change/tamper detection mechanism for HTTP headers and payment page content",
+        "C. Quarterly penetration testing of payment pages only",
+        "D. SSL certificate only"
+      ],
+      "correct_answer": "B",
+      "explanation": "Requirement 11.6.1 requires a change and tamper-detection mechanism to alert personnel of unauthorized modifications to HTTP headers and payment page contents received by the consumer browser.",
+      "pci_reference": "Requirement 11.6.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["payment-page", "tamper-detection", "v4"]
+    },
+    {
+      "id": "ENG-031",
+      "track": "engineer",
+      "module": 10,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What does Requirement 6.4.3 require for payment page scripts?",
+      "options": [
+        "A. No scripts allowed on payment pages",
+        "B. Managing all scripts loaded and executed on payment pages",
+        "C. Only using JavaScript from CDNs",
+        "D. Annual review of scripts only"
+      ],
+      "correct_answer": "B",
+      "explanation": "Requirement 6.4.3 requires managing all payment page scripts by maintaining an inventory, ensuring each script is authorized and necessary, and implementing integrity controls.",
+      "pci_reference": "Requirement 6.4.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["payment-page", "scripts", "v4"]
+    },
+    {
+      "id": "ENG-032",
+      "track": "engineer",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is required for wireless networks connected to the CDE?",
+      "options": [
+        "A. WEP encryption minimum",
+        "B. Industry best practices for strong encryption (WPA2/WPA3)",
+        "C. Open networks are acceptable if monitored",
+        "D. No specific requirements for wireless"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires industry best practices for strong encryption for authentication and transmission over wireless networks. WEP is explicitly prohibited as it is easily compromised.",
+      "pci_reference": "Requirement 4.2.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["wireless", "encryption", "wpa"]
+    },
+    {
+      "id": "ENG-033",
+      "track": "engineer",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What are the requirements for encryption key management?",
+      "options": [
+        "A. Keys should be stored with the encrypted data for convenience",
+        "B. Keys must be stored securely with restricted access, separate from encrypted data",
+        "C. Keys only need to be changed when compromised",
+        "D. No specific key management requirements exist"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires strong key management including secure storage separate from data, restricted access to keys, key rotation, and documented key management procedures.",
+      "pci_reference": "Requirement 3.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["encryption", "key-management", "security"]
+    },
+    {
+      "id": "ENG-034",
+      "track": "engineer",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is required for change management in the CDE?",
+      "options": [
+        "A. No formal requirements",
+        "B. Documented change control procedures including impact analysis, approval, and testing",
+        "C. Only changes to firewalls need documentation",
+        "D. Changes only need to be logged after implementation"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires formal change control procedures for all changes to system components, including documentation, impact analysis, approval, testing, and back-out procedures.",
+      "pci_reference": "Requirement 6.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["change-management", "procedures", "documentation"]
+    },
+    {
+      "id": "ENG-035",
+      "track": "engineer",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What separation is required between development/test and production environments?",
+      "options": [
+        "A. No separation required",
+        "B. Development, test, and production must be separate with access controls between them",
+        "C. Only production needs to be separate",
+        "D. Same environment is acceptable with logging"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires separation of development/test from production environments, with access controls to prevent unauthorized access and different credentials between environments.",
+      "pci_reference": "Requirement 6.5.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["development", "separation", "environments"]
+    },
+    {
+      "id": "ENG-036",
+      "track": "engineer",
+      "module": 6,
+      "type": "true_false",
+      "difficulty": "medium",
+      "question": "Production data (including PANs) can be used in development and test environments if the environments have the same security controls as production.",
+      "correct_answer": "False",
+      "explanation": "PCI DSS explicitly prohibits using production data (PANs) in development and test environments. Test data must be sanitized or synthetic.",
+      "pci_reference": "Requirement 6.5.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["development", "test-data", "production"]
+    },
+    {
+      "id": "ENG-037",
+      "track": "engineer",
+      "module": 5,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What is required for anti-malware solutions?",
+      "options": [
+        "A. Installation only, no update requirements",
+        "B. Active and current with automatic updates and periodic scans",
+        "C. Manual signature updates monthly",
+        "D. Scanning only when user initiates"
+      ],
+      "correct_answer": "B",
+      "explanation": "Anti-malware must be actively running, configured to receive automatic updates, and perform periodic scans. It should generate audit logs of activity.",
+      "pci_reference": "Requirement 5.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["anti-malware", "updates", "scanning"]
+    },
+    {
+      "id": "ENG-038",
+      "track": "engineer",
+      "module": 7,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What must happen when personnel with CDE access terminate employment?",
+      "options": [
+        "A. Access removed within 30 days",
+        "B. Immediate revocation of all access",
+        "C. Access remains until next quarterly review",
+        "D. Only administrator access needs immediate revocation"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires immediate revocation of access for terminated users. This includes physical and logical access to all cardholder data and CDE systems.",
+      "pci_reference": "Requirement 8.2.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["access-control", "termination", "immediate"]
+    },
+    {
+      "id": "ENG-039",
+      "track": "engineer",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is required for systems in the CDE that have only one primary function?",
+      "options": [
+        "A. No specific requirement",
+        "B. Must document that only one function exists",
+        "C. One primary function per server - don't mix functions with differing security levels",
+        "D. Functions can be mixed with proper logging"
+      ],
+      "correct_answer": "C",
+      "explanation": "PCI DSS requires implementing only one primary function per server to prevent functions requiring different security levels from co-existing on the same server.",
+      "pci_reference": "Requirement 2.2.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["hardening", "single-function", "separation"]
+    },
+    {
+      "id": "ENG-040",
+      "track": "engineer",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What protection is required for PAN when sent via end-user messaging technologies (email, chat)?",
+      "options": [
+        "A. No requirement - just avoid if possible",
+        "B. PAN must be rendered unreadable or secured with strong cryptography",
+        "C. Standard email encryption is sufficient",
+        "D. Only recipient needs to be verified"
+      ],
+      "correct_answer": "B",
+      "explanation": "If PAN is sent via end-user messaging technologies, it must be rendered unreadable or the message must be protected with strong cryptography (not just standard email encryption).",
+      "pci_reference": "Requirement 4.2.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["email", "messaging", "pan-protection"]
+    },
+    {
+      "id": "ENG-041",
+      "track": "engineer",
+      "module": 8,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What technology should be used for time synchronization across CDE systems?",
+      "options": [
+        "A. Manual time setting",
+        "B. NTP or similar centralized time synchronization",
+        "C. Each system uses its own time",
+        "D. Time synchronization is optional"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires time synchronization technology (like NTP) to keep all system clocks synchronized. This is essential for log correlation and forensic analysis.",
+      "pci_reference": "Requirement 10.6",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["ntp", "time-sync", "logging"]
+    },
+    {
+      "id": "ENG-042",
+      "track": "engineer",
+      "module": 9,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is required when a vulnerability scan identifies a high-risk vulnerability?",
+      "options": [
+        "A. Document and accept the risk",
+        "B. Remediate and rescan to verify remediation",
+        "C. Wait for the next quarterly scan",
+        "D. Only address if exploited"
+      ],
+      "correct_answer": "B",
+      "explanation": "High-risk and critical vulnerabilities must be remediated, and rescans must be performed to verify successful remediation before the scan can be considered passing.",
+      "pci_reference": "Requirement 11.3",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scanning", "remediation", "vulnerability"]
+    },
+    {
+      "id": "ENG-043",
+      "track": "engineer",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is data retention and disposal requirements for cardholder data?",
+      "options": [
+        "A. Keep all data indefinitely for audit purposes",
+        "B. Define retention policy, securely delete data when no longer needed",
+        "C. Keep for 7 years minimum",
+        "D. No specific requirements"
+      ],
+      "correct_answer": "B",
+      "explanation": "Organizations must define a data retention policy that limits storage amount and retention time to what is required for business, legal, or regulatory purposes, with secure disposal when no longer needed.",
+      "pci_reference": "Requirement 3.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["retention", "disposal", "data-lifecycle"]
+    },
+    {
+      "id": "ENG-044",
+      "track": "engineer",
+      "module": 1,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What systems are considered 'in scope' for PCI DSS?",
+      "options": [
+        "A. Only systems that store PAN",
+        "B. Systems that store, process, or transmit CHD, plus connected and security-impacting systems",
+        "C. Only payment terminals",
+        "D. Only systems directly connected to the internet"
+      ],
+      "correct_answer": "B",
+      "explanation": "In-scope systems include those that store, process, or transmit cardholder data, systems connected to those systems, and systems that could impact the security of the CDE.",
+      "pci_reference": "Scoping Guidance",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["scoping", "in-scope", "cde"]
+    },
+    {
+      "id": "ENG-045",
+      "track": "engineer",
+      "module": 10,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is File Integrity Monitoring (FIM) and where is it required?",
+      "options": [
+        "A. A backup verification tool required for all systems",
+        "B. Software that detects changes to critical files, required for CDE systems",
+        "C. A firewall monitoring tool",
+        "D. Only required for payment applications"
+      ],
+      "correct_answer": "B",
+      "explanation": "FIM detects and alerts on unauthorized changes to critical system files, configuration files, and content files. It's required on systems in the CDE under Requirement 11.5.",
+      "pci_reference": "Requirement 11.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["fim", "monitoring", "integrity"]
+    },
+    {
+      "id": "ENG-046",
+      "track": "engineer",
+      "module": 7,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "How often should user access rights be reviewed?",
+      "options": [
+        "A. Monthly",
+        "B. At least every six months",
+        "C. Annually",
+        "D. Only when users change roles"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires review of user access rights at least every six months to ensure access remains appropriate and that terminated users have been removed.",
+      "pci_reference": "Requirement 7.2.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["access-review", "periodic", "governance"]
+    },
+    {
+      "id": "ENG-047",
+      "track": "engineer",
+      "module": 2,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What should be done with unnecessary services, protocols, and daemons on CDE systems?",
+      "options": [
+        "A. Document them",
+        "B. Disable or remove them",
+        "C. Monitor them closely",
+        "D. Leave default configuration"
+      ],
+      "correct_answer": "B",
+      "explanation": "Unnecessary services, protocols, daemons, and functions should be disabled or removed to reduce the attack surface of systems in the CDE.",
+      "pci_reference": "Requirement 2.2.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["hardening", "services", "attack-surface"]
+    },
+    {
+      "id": "ENG-048",
+      "track": "engineer",
+      "module": 6,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "When developing software, what must be done regarding common coding vulnerabilities?",
+      "options": [
+        "A. Address them only if found in testing",
+        "B. Train developers and implement processes to identify and address them during development",
+        "C. Rely on WAF to block exploitation",
+        "D. Address them annually during code review"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires that developers are trained on secure coding, and that development processes address common vulnerabilities like injection, XSS, CSRF, etc., during the development lifecycle.",
+      "pci_reference": "Requirement 6.2.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["secure-coding", "training", "vulnerabilities"]
+    },
+    {
+      "id": "ENG-049",
+      "track": "engineer",
+      "module": 5,
+      "type": "true_false",
+      "difficulty": "hard",
+      "question": "Anti-malware can be disabled by users with administrator privileges if there's a documented business need.",
+      "correct_answer": "False",
+      "explanation": "Anti-malware mechanisms cannot be disabled or altered by users unless specifically authorized by management on a case-by-case basis, with documented justification, and only for limited periods.",
+      "pci_reference": "Requirement 5.3.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["anti-malware", "protection", "policy"]
+    },
+    {
+      "id": "ENG-050",
+      "track": "engineer",
+      "module": 8,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is required for audit log integrity?",
+      "options": [
+        "A. Standard file permissions",
+        "B. Mechanisms to protect logs from unauthorized modification",
+        "C. Daily backups only",
+        "D. No specific protection required"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires mechanisms (like write-once media, separate logging servers, or file integrity monitoring) to protect audit trails from unauthorized modification.",
+      "pci_reference": "Requirement 10.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["logging", "integrity", "protection"]
+    },
+    {
+      "id": "ENG-051",
+      "track": "engineer",
+      "module": 9,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What is the requirement for wireless analyzer scans?",
+      "options": [
+        "A. Not required",
+        "B. Quarterly scans or continuous monitoring to detect unauthorized wireless access points",
+        "C. Only if wireless is in use",
+        "D. Annual wireless assessment only"
+      ],
+      "correct_answer": "B",
+      "explanation": "Processes must detect and identify authorized and unauthorized wireless access points quarterly, or through continuous wireless monitoring for organizations with wireless in their environment.",
+      "pci_reference": "Requirement 11.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["wireless", "scanning", "rogue-detection"]
+    },
+    {
+      "id": "ENG-052",
+      "track": "engineer",
+      "module": 4,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What certificates are acceptable for protecting cardholder data transmission?",
+      "options": [
+        "A. Self-signed certificates are always acceptable",
+        "B. Trusted, valid certificates from recognized CAs",
+        "C. Any certificate providing encryption",
+        "D. Expired certificates are acceptable if encryption works"
+      ],
+      "correct_answer": "B",
+      "explanation": "Certificates should be trusted and valid, issued by recognized certificate authorities, and not expired. Self-signed certificates may not be acceptable depending on the implementation.",
+      "pci_reference": "Requirement 4.2",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["certificates", "tls", "encryption"]
+    },
+    {
+      "id": "ENG-053",
+      "track": "engineer",
+      "module": 3,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "How should cardholder data be securely deleted?",
+      "options": [
+        "A. Standard file deletion",
+        "B. Secure deletion methods that render data unrecoverable (crypto shredding, secure wipe, physical destruction)",
+        "C. Moving to recycle bin",
+        "D. Deleting database records"
+      ],
+      "correct_answer": "B",
+      "explanation": "Secure deletion requires methods like cryptographic shredding, secure wiping, degaussing, or physical destruction to ensure data cannot be recovered.",
+      "pci_reference": "Requirement 3.1.1",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["disposal", "secure-delete", "data-destruction"]
+    },
+    {
+      "id": "ENG-054",
+      "track": "engineer",
+      "module": 7,
+      "type": "multiple_choice",
+      "difficulty": "medium",
+      "question": "What constitutes multi-factor authentication (MFA)?",
+      "options": [
+        "A. Username and password",
+        "B. Two different passwords",
+        "C. Two or more of: something you know, have, or are",
+        "D. Smart card and PIN from the same device"
+      ],
+      "correct_answer": "C",
+      "explanation": "MFA requires at least two of three factors: something you know (password), something you have (token), or something you are (biometric). Factors must be independent.",
+      "pci_reference": "Requirement 8.4",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["mfa", "authentication", "factors"]
+    },
+    {
+      "id": "ENG-055",
+      "track": "engineer",
+      "module": 10,
+      "type": "multiple_choice",
+      "difficulty": "hard",
+      "question": "What detection capabilities does PCI DSS v4.0 require for intrusions?",
+      "options": [
+        "A. No specific detection requirements",
+        "B. Intrusion-detection or intrusion-prevention techniques to detect/prevent intrusions into the network",
+        "C. Only perimeter firewall logging",
+        "D. Annual penetration test is sufficient"
+      ],
+      "correct_answer": "B",
+      "explanation": "PCI DSS requires intrusion-detection or intrusion-prevention techniques (IDS/IPS) to detect and/or prevent intrusions into the network, with alerts to personnel.",
+      "pci_reference": "Requirement 11.5",
+      "source_url": "https://www.pcisecuritystandards.org/",
+      "tags": ["ids", "ips", "intrusion-detection"]
+    }
+  ]
+}
